@@ -4,12 +4,19 @@ export const GITHUB_OWNER_HANDLE = "rajesamp";
 export type GithubProjectThemeId =
   | "agent-security"
   | "research-evaluation"
-  | "tooling-exploration";
+  | "agent-workflows"
+  | "applied-tools"
+  | "learning-visualization";
 
 export type GithubProjectTheme = {
   id: GithubProjectThemeId;
   label: string;
   summary: string;
+};
+
+export type GithubProjectLink = {
+  label: string;
+  href: string;
 };
 
 export type GithubProjectSnapshot = {
@@ -21,6 +28,8 @@ export type GithubProjectSnapshot = {
   status?: string;
   /** Optional override when a repository URL differs from GITHUB_OWNER_URL + repo. */
   url?: string;
+  /** Optional additional links (for example, an external specification credited by the repo). */
+  externalLinks?: GithubProjectLink[];
 };
 
 export const GITHUB_PROJECT_THEMES: GithubProjectTheme[] = [
@@ -37,10 +46,22 @@ export const GITHUB_PROJECT_THEMES: GithubProjectTheme[] = [
       "Research drafts, offline studies, evaluation frameworks, controlled experiments, and benchmarks with stated scope limits.",
   },
   {
-    id: "tooling-exploration",
-    label: "Tooling & exploration",
+    id: "agent-workflows",
+    label: "Agent workflows and infrastructure",
     summary:
-      "Additional selected public repositories covering release-review workflows, a Markdown CLI format, and exploratory ranking.",
+      "Local prototypes, planning skills, self-hosting references, protocol demos, and educational examples for multi-context and MCP workflows.",
+  },
+  {
+    id: "applied-tools",
+    label: "Applied tools",
+    summary:
+      "Advisory review tools, directories, and CLI formats supporting human-in-the-loop engineering workflows.",
+  },
+  {
+    id: "learning-visualization",
+    label: "Learning and visualization",
+    summary:
+      "Interactive visualizers, terminology glossaries, and exploratory idea graphs for understanding agentic and retrieval concepts.",
   },
 ];
 
@@ -52,7 +73,7 @@ export const GITHUB_PROJECT_THEMES: GithubProjectTheme[] = [
  * cautious status and scope limits.
  */
 export const GITHUB_PROJECTS_SNAPSHOT: GithubProjectSnapshot[] = [
-  // Agent security and investigation
+  // Agent security and investigation (6)
   {
     id: "sentinel-guardrail",
     repo: "sentinel-guardrail",
@@ -102,7 +123,7 @@ export const GITHUB_PROJECTS_SNAPSHOT: GithubProjectSnapshot[] = [
       "Interactive prototype using illustrative scenarios for agent goals and authority, not a production security control.",
   },
 
-  // Research and evaluation
+  // Research and evaluation (5)
   {
     id: "sentinel-tpd-research",
     repo: "sentinel-tpd-research",
@@ -144,27 +165,109 @@ export const GITHUB_PROJECTS_SNAPSHOT: GithubProjectSnapshot[] = [
       "Benchmark comparing indexed hook search with filename search, tracking time and token cost.",
   },
 
-  // Tooling & exploration (retained from the initial six entries)
+  // Agent workflows and infrastructure (5)
+  {
+    id: "sessionshare",
+    repo: "sessionshare",
+    theme: "agent-workflows",
+    status: "Local prototype",
+    description:
+      "CommonShense/SessionStack is a local single-user prototype using separate model contexts toward a shared goal with builder/challenger review; it does not attach existing chats.",
+  },
+  {
+    id: "epic-kanban-orchestrator",
+    repo: "epic-kanban-orchestrator",
+    theme: "agent-workflows",
+    status: "Planning skill",
+    description:
+      "Planning skill for phased engineering work and review gates.",
+  },
+  {
+    id: "codex-app-server-k8s",
+    repo: "codex-app-server-k8s",
+    theme: "agent-workflows",
+    status: "Infra reference",
+    description:
+      "Infrastructure reference for self-hosting Codex App Server on Kubernetes, with isolation, workload identity and egress controls in the design.",
+  },
+  {
+    id: "ahp-agent-sync-demo",
+    repo: "ahp-agent-sync-demo",
+    theme: "agent-workflows",
+    status: "Protocol demo",
+    description:
+      "Protocol demo in which a scripted agent and a viewer follow one host session.",
+  },
+  {
+    id: "mcp-stateless-examples",
+    repo: "mcp-stateless-examples",
+    theme: "agent-workflows",
+    status: "Examples",
+    description:
+      "Educational examples illustrating stateless MCP exchanges.",
+  },
+
+  // Applied tools (4 — CRA and CRA2 are distinct repositories)
+  {
+    id: "cra",
+    repo: "CRA",
+    theme: "applied-tools",
+    status: "Advisory tool",
+    description:
+      "Advisory change-risk assessment using incident, service-health, dependency and freeze signals for human review; it does not approve, block or deploy. Credits an external specification; distinct from CRA2.",
+    externalLinks: [
+      {
+        label: "Specification",
+        href: "https://github.com/abhineer/Sep-Projects/blob/main/ChangeRiskAdvisor/requirements.md",
+      },
+    ],
+  },
   {
     id: "cra2",
     repo: "CRA2",
-    theme: "tooling-exploration",
+    theme: "applied-tools",
     status: "Review advisor",
     description:
       "Change Risk Advisor for reviewing proposed changes against source, incident evidence and rollback questions, with a human release decision.",
   },
   {
+    id: "ai-provider-explorer",
+    repo: "ai-provider-explorer",
+    theme: "applied-tools",
+    status: "Directory",
+    description:
+      "Searchable, category-filtered model-provider directory.",
+  },
+  {
     id: "nextlevel",
     repo: "nextLevel",
-    theme: "tooling-exploration",
+    theme: "applied-tools",
     status: "Format & CLI",
     description:
       "A Markdown-first .nl format and CLI that fills slots from live sources at render time.",
   },
+
+  // Learning and visualization (3)
+  {
+    id: "godwit-demo",
+    repo: "godwit-demo",
+    theme: "learning-visualization",
+    status: "Simulation demo",
+    description:
+      "Context Flight illustrates full-history resending versus selective context with flight paths; simulation is available.",
+  },
+  {
+    id: "all-you-need-to-know-about-ai-jargons-in-2026",
+    repo: "all-you-need-to-know-about-ai-jargons-in-2026",
+    theme: "learning-visualization",
+    status: "Glossary",
+    description:
+      "A glossary of agentic and retrieval terminology.",
+  },
   {
     id: "radicalgraph",
     repo: "radicalgraph",
-    theme: "tooling-exploration",
+    theme: "learning-visualization",
     status: "Exploratory",
     description:
       "An exploratory idea graph ranking hypotheses using prompt context and evidence, not calibrated forecasts.",
