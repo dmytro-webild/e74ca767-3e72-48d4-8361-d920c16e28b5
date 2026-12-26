@@ -172,20 +172,22 @@ function ProjectGlassCard({
           ))}
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-sky-300/60 bg-sky-400/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:bg-sky-400 hover:text-[#040914] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-          >
-            {project.repoLabel}
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </a>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
-            GitHub · rajesamp
-          </span>
-        </div>
+        {project.repoUrl && project.repoLabel && (
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-sky-300/60 bg-sky-400/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:bg-sky-400 hover:text-[#040914] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            >
+              {project.repoLabel}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+              GitHub · rajesamp
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

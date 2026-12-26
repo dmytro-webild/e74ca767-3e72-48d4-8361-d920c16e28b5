@@ -12,12 +12,13 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 export type EditorialPost = {
   id: string;
   tag: string;
-  readTime: string;
+  readTime?: string;
   title: string;
   summary: string;
   imageSrc: string;
   imageAlt: string;
   href: string;
+  linkLabel?: string;
 };
 
 export type FeaturedTalk = {
@@ -217,7 +218,7 @@ const PostsEditorialGrid = ({
                     className="flex flex-1 flex-col gap-3 p-[clamp(1.25rem,2.2vw,1.75rem)]"
                   >
                     <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-muted-foreground">
-                      {String(index + 1).padStart(2, "0")} · {post.readTime}
+                      {String(index + 1).padStart(2, "0")}{post.readTime ? ` · ${post.readTime}` : ""}
                     </p>
                     <h3 className="text-balance text-[clamp(1.15rem,1.45vw,1.35rem)] font-bold normal-case leading-[1.2] tracking-[-0.01em] text-foreground">
                       {post.title}
@@ -226,7 +227,7 @@ const PostsEditorialGrid = ({
                       {post.summary}
                     </p>
                     <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-4 text-[length:var(--text-label)] font-mono uppercase tracking-[0.14em] text-foreground/80 transition-colors duration-200 group-hover:text-accent">
-                      <span>Read Note</span>
+                      <span>{post.linkLabel ?? "Read Note"}</span>
                       <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </div>
                   </motion.div>

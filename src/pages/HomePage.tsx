@@ -240,32 +240,32 @@ export default function HomePage() {
             {
               id: "tool-metadata-threat-model",
               tag: "Agent Security",
-              readTime: "4 min read",
               title: "Why Tool Metadata Belongs in Your Threat Model",
               summary: "How registration-time descriptions and schemas widen the prompt-injection surface when autonomous agents call external tools.",
               imageSrc: "https://img.b2bpic.net/free-vector/3d-explosion-with-light-background_23-2148218766.jpg",
               imageAlt: "3d explosion with light background",
-              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+              href: "https://www.linkedin.com/in/rajeshsampathrajan",
+              linkLabel: "View LinkedIn Profile"
             },
             {
               id: "separating-security-runtime",
               tag: "Cloud Governance",
-              readTime: "5 min read",
               title: "Separating Security and Runtime Projects on GCP",
               summary: "Practical patterns for isolating KMS keys, CI/CD identities, and audit logs from fast-moving application workloads.",
               imageSrc: "https://img.b2bpic.net/free-photo/blue-neon-lines-darkness-neon-background_169016-71451.jpg",
               imageAlt: "Blue neon lines in darkness neon background",
-              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+              href: "https://www.linkedin.com/in/rajeshsampathrajan",
+              linkLabel: "View LinkedIn Profile"
             },
             {
               id: "petabyte-cloud-moves",
               tag: "Data Modernization",
-              readTime: "4 min read",
               title: "Throughput Lessons from Petabyte Cloud Moves",
               summary: "Real bottlenecks rarely appear in synthetic tests—why concurrency tuning, checksums, and staged cutovers protect zero-loss migrations.",
               imageSrc: "https://img.b2bpic.net/free-photo/3d-futuristic-background-with-flowing-cyber-particles_1048-11885.jpg",
               imageAlt: "3D futuristic background with flowing cyber particles",
-              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+              href: "https://www.linkedin.com/in/rajeshsampathrajan",
+              linkLabel: "View LinkedIn Profile"
             }
           ]}
         />
