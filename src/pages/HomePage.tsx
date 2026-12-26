@@ -78,8 +78,8 @@ export default function HomePage() {
               serif: "CLOUD",
               title: "PLATFORMS",
               description: "I architect multi-tenant GCP landing zones and Python/GCS workflows that improved on-prem copy throughput by 67%.",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-expert-uses-tablet-with-chroma-key-display-leveraging-dashboards_482257-126212.jpg",
-              imageAlt: "Engineer monitoring cloud platform dashboards on a tablet",
+              imageSrc: "https://img.b2bpic.net/free-photo/secure-storage-cloud_1048-2440.jpg",
+              imageAlt: "Secure storage in the cloud",
               href: "#projects",
               linkText: "View Projects"
             }
@@ -105,26 +105,26 @@ export default function HomePage() {
           ]}
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/high-tech-governmental-cyber-security-room-without-staff-work_482257-121538.jpg",
-              imageAlt: "Enterprise cloud security operations environment",
+              imageSrc: "https://img.b2bpic.net/free-photo/architecture-interior-office-building-lobby-hotel-lobby-modern_1417-1305.jpg",
+              imageAlt: "architecture interior office building lobby hotel lobby modern",
               caption: "2023–Present · Charles Schwab: Central Landing Zone for 11 tenant teams",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/specialist-talking-mic-technology-summit-explaining-impact-ai-technology_482257-113316.jpg",
-              imageAlt: "Technical speaker presenting at a Kubernetes community conference",
+              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg",
+              imageAlt: "Technician walking in data center monitoring systems to identify errors",
               caption: "2024 · KCD Texas Speaker: Kubernetes observability with Prometheus",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/clouds-connect-technology-men-download-nature-ideas-generated-by-ai_188544-26087.jpg",
-              imageAlt: "Multi-cloud infrastructure network visualization",
+              imageSrc: "https://img.b2bpic.net/free-photo/oriental-background-shanghai-blue-river-street_1417-1285.jpg",
+              imageAlt: "oriental background shanghai blue river street",
               caption: "2022–2023 · McKinsey & Company: Multi-cloud landing zones and policy-as-code",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/abstract-data-visualization_23-2152020933.jpg",
-              imageAlt: "High-throughput enterprise data migration visualization",
+              imageSrc: "https://img.b2bpic.net/free-photo/3d-render-network-communications-with-flowing-connecting-lines-dots_1048-13580.jpg",
+              imageAlt: "3D render of a network communications with flowing connecting lines and dots",
               caption: "2021–2022 · Mphasis: 500+ TB SIEM platform migration in 7 days",
               orientation: "portrait"
             },
@@ -135,8 +135,8 @@ export default function HomePage() {
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/cybersecurity-data-protection-concept_23-2151998493.jpg",
-              imageAlt: "Data encryption and PCI-DSS security concept",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-working-data-center-housing-advanced-data-storage-infrastructure_482257-112697.jpg",
+              imageAlt: "Woman working in data center housing advanced data storage infrastructure",
               caption: "2013–2018 · DMI: AWS PCI-DSS pipelines for Worldpay and Virgin RED",
               orientation: "landscape"
             },
@@ -147,8 +147,8 @@ export default function HomePage() {
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/abstract-science-fiction-futuristic-space-with-blue-neon-lights_181624-24952.jpg",
-              imageAlt: "Distributed systems architecture abstract visual",
+              imageSrc: "https://img.b2bpic.net/free-psd/3d-icon-illustration-security-token-cyber-security_629802-155.jpg",
+              imageAlt: "3D Icon Illustration Security Token Cyber Security",
               caption: "2008–2013 · HP, TCS & Wipro: Enterprise ETL and production systems",
               orientation: "landscape"
             }
@@ -243,8 +243,8 @@ export default function HomePage() {
             {
               name: "KCD Texas Speaker",
               role: "Prometheus Observability · 2024",
-              imageSrc: "https://img.b2bpic.net/free-photo/specialist-talking-mic-technology-summit-explaining-impact-ai-technology_482257-113316.jpg",
-              imageAlt: "Speaker presenting Kubernetes observability at KCD Texas"
+              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg",
+              imageAlt: "Technician walking in data center monitoring systems to identify errors"
             },
             {
               name: "Dallas Kubernetes Meetup",
