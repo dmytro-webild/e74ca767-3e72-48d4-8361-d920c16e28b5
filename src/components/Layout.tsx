@@ -2,6 +2,9 @@ import { Outlet } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 
+const PROFILE_IMAGE_SRC =
+  "https://storage.googleapis.com/webild/users/user_3Nu6Gg4Q5yRJJTzTx4Yhe6SJ20v/uploaded-1798263423677-z77puvbq.jpg";
+
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="grain">
@@ -14,12 +17,16 @@ export default function Layout() {
               href: "#hero"
             },
             {
-              name: "Accomplishments",
+              name: "Focus",
               href: "#services"
             },
             {
               name: "Projects",
               href: "#projects"
+            },
+            {
+              name: "Experience",
+              href: "#process-two-voice-steps"
             },
             {
               name: "Honors",
@@ -36,16 +43,20 @@ export default function Layout() {
           }}
           contact={[
             {
+              label: "rajk.samp@gmail.com",
+              href: "mailto:rajk.samp@gmail.com"
+            },
+            {
+              label: "+1 9252002042",
+              href: "tel:+19252002042"
+            },
+            {
               label: "LinkedIn Profile",
               href: "https://www.linkedin.com/in/rajeshsampathrajan"
             },
             {
               label: "GitHub / rajesamp",
               href: "https://github.com/rajesamp"
-            },
-            {
-              label: "Dallas-Fort Worth Metroplex",
-              href: "#contact-form-portrait"
             }
           ]}
         />
@@ -55,10 +66,10 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
-          titleHeavy="HIGH PERFORMANCE"
-          titleSerif="ON AND OFF THE TRACK."
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg?_wi=2"
-          imageAlt="Rajeshkumar Sampathrajan in racing car cockpit"
+          titleHeavy="CLOUD ARCHITECTURE"
+          titleSerif="BUILT FOR PRODUCTION."
+          imageSrc={PROFILE_IMAGE_SRC}
+          imageAlt="Rajeshkumar Sampathrajan"
           pagesTitle="Navigation"
           pages={[
             {
@@ -66,19 +77,23 @@ export default function Layout() {
               href: "#hero"
             },
             {
-              label: "Accomplishments",
+              label: "Focus Areas",
               href: "#services"
             },
             {
-              label: "Project Highlights",
+              label: "Projects",
               href: "#projects"
             },
             {
-              label: "Honors & Awards",
+              label: "Experience",
+              href: "#process-two-voice-steps"
+            },
+            {
+              label: "Honors",
               href: "#team"
             }
           ]}
-          socialsTitle="Connect & Follow"
+          socialsTitle="Connect"
           socials={[
             {
               label: "LinkedIn",
@@ -87,18 +102,22 @@ export default function Layout() {
             {
               label: "GitHub",
               href: "https://github.com/rajesamp"
+            },
+            {
+              label: "Email",
+              href: "mailto:rajk.samp@gmail.com"
             }
           ]}
           buttonText="Get in touch"
           buttonHref="#contact-form-portrait"
           legal={[
             {
-              label: "Privacy Policy",
-              href: "#"
+              label: "Dallas-Fort Worth, TX",
+              href: "#contact-form-portrait"
             },
             {
-              label: "Terms of Service",
-              href: "#"
+              label: "+1 9252002042",
+              href: "tel:+19252002042"
             }
           ]}
         />
