@@ -309,7 +309,7 @@ export default function HomePage() {
         <ContactFormPortrait
           heavyTitle="DIRECT"
           serifTitle="CONTACT"
-          description="Reach out regarding GCP cloud architecture, platform engineering, observability, data modernization, agentic AI security, or conference speaking. You can also email me directly at rajk.samp@gmail.com or connect via @rajksam."
+          description="Reach out regarding GCP cloud architecture, platform engineering, observability, data modernization, agentic AI security, or conference speaking. You can also connect via @rajksam."
           fields={[
             {
               name: "name",
