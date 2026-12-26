@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUp, ArrowUpRight, Cloud } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -42,6 +43,7 @@ const FooterTabPanel = ({
   className,
 }: FooterTabPanelProps) => {
   const isExternal = (href?: string) => Boolean(href && /^https?:\/\//.test(href));
+  const isInternalRoute = (href?: string) => Boolean(href && href.startsWith("/"));
 
   return (
     <div
@@ -82,10 +84,17 @@ const FooterTabPanel = ({
                 </p>
               )}
               {buttonText && (
-                <a href={buttonHref} className="btn-link mt-3 text-foreground/85 hover:text-accent">
-                  {buttonText}
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                isInternalRoute(buttonHref) ? (
+                  <Link to={buttonHref} className="btn-link mt-3 text-foreground/85 hover:text-accent">
+                    {buttonText}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a href={buttonHref} className="btn-link mt-3 text-foreground/85 hover:text-accent">
+                    {buttonText}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                )
               )}
             </div>
 
@@ -98,12 +107,21 @@ const FooterTabPanel = ({
                   <ul className="flex flex-col gap-2">
                     {pages.map((link) => (
                       <li key={`${link.label}-${link.href ?? ""}`}>
-                        <a
-                          href={link.href ?? "#"}
-                          className="text-[length:var(--text-small)] text-deep-foreground/80 transition-colors duration-[var(--dur-fast)] hover:text-accent"
-                        >
-                          {link.label}
-                        </a>
+                        {isInternalRoute(link.href) ? (
+                          <Link
+                            to={link.href ?? "/"}
+                            className="text-[length:var(--text-small)] text-deep-foreground/80 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+                          >
+                            {link.label}
+                          </Link>
+                        ) : (
+                          <a
+                            href={link.href ?? "#"}
+                            className="text-[length:var(--text-small)] text-deep-foreground/80 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+                          >
+                            {link.label}
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -153,13 +171,14 @@ const FooterTabPanel = ({
                 <Cloud className="size-3.5" aria-hidden="true" />
               </button>
             </div>
-            <a
-              href="#hero"
-              className="inline-flex w-fit items-center gap-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-deep-foreground/65 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex w-fit items-center gap-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-deep-foreground/65 transition-colors duration-[var(--dur-fast)] hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Back to top
               <ArrowUp className="size-3.5" aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
       </div>
