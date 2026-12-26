@@ -279,6 +279,14 @@ export default function HomePage() {
           description="Conference papers and journal articles across IoT systems, cloud computing, machine learning, and healthcare analytics."
           scholarLabel="View Google Scholar Profile"
           scholarHref="https://scholar.google.com/citations?user=79z3TRAAAAAJ&hl=en"
+          standalonePapers={[
+            {
+              id: "sentinel-tpd-reproducible-runtime-evaluation-mcp",
+              label: "Research paper",
+              title: "SENTINEL-TPD: Reproducible Runtime Evaluation of Tool Poisoning, Tool Shadowing, and Metadata Mutation in MCP",
+              authors: "Rajeshkumar Sampathrajan"
+            }
+          ]}
           items={[
             {
               id: "fault-detection-building-infrastructure-iot-bayesian-network",
