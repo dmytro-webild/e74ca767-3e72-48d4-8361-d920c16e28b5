@@ -41,22 +41,23 @@ export default function HomePage() {
             href: "https://github.com/rajesamp"
           }}
           screens={[
-            "https://img.b2bpic.net/free-photo/abstract-science-fiction-futuristic-space-with-blue-neon-lights_181624-24952.jpg",
-            "https://img.b2bpic.net/free-photo/high-tech-governmental-cyber-security-room-without-staff-work_482257-121538.jpg",
-            "https://img.b2bpic.net/free-photo/glowing-blue-office-desk-with-modern-technology-generated-by-ai_188544-25964.jpg",
-            "https://img.b2bpic.net/free-photo/software-developer-data-center-using-artificial-intelligence_482257-106967.jpg",
-            "https://img.b2bpic.net/free-photo/male-expert-uses-tablet-with-chroma-key-display-leveraging-dashboards_482257-126212.jpg",
-            "https://img.b2bpic.net/free-photo/cybersecurity-data-protection-concept_23-2151998493.jpg",
-            "https://img.b2bpic.net/free-photo/clouds-connect-technology-men-download-nature-ideas-generated-by-ai_188544-26087.jpg",
-            "https://img.b2bpic.net/free-photo/abstract-data-visualization_23-2152020933.jpg",
-            "https://img.b2bpic.net/free-photo/specialist-talking-mic-technology-summit-explaining-impact-ai-technology_482257-113316.jpg",
-            "https://img.b2bpic.net/free-photo/hallway-building_23-2149397571.jpg"
+            "https://img.b2bpic.net/free-photo/advanced-server-hub-managing-large-datasets-artificial-intelligence-training_482257-124451.jpg",
+            "https://img.b2bpic.net/free-photo/optical-fibers-lights-purple_23-2148241283.jpg",
+            "https://img.b2bpic.net/free-photo/black-white-portrait-digital-nomads_23-2151254033.jpg",
+            "https://img.b2bpic.net/free-photo/data-network-abstract-concept_23-2152004105.jpg",
+            "https://img.b2bpic.net/free-photo/pensive-cybercriminal-coding-pc-brainstorming-ways-evade-security-with-stealth-malware-evil_482257-135597.jpg",
+            "https://img.b2bpic.net/free-vector/geometric-background-with-security-locks_23-2147632123.jpg",
+            "https://img.b2bpic.net/free-photo/investors-reading-factory-paperwork-laptop-reviewing-financial-statements_482257-123452.jpg",
+            "https://img.b2bpic.net/free-photo/pink-nerve-network-banner-digital-healthcare_53876-104939.jpg",
+            "https://img.b2bpic.net/free-vector/big-data-concept-vector-illustration_1182-2451.jpg",
+            "https://img.b2bpic.net/free-photo/aesthetic-cloud-wallpaper_23-2151901829.jpg"
           ]}
           marquee={[
             "Cloud Security Engineering · Dallas-Fort Worth",
             "Zero-Trust Agentic AI Architectures",
+            "Observability & Platform Engineering · Sessionize",
             "Multi-Tenant Landing Zones & Governance",
-            "Kubernetes · Terraform · Policy-as-Code",
+            "Kubernetes · Prometheus · Terraform · Policy-as-Code",
             "Open-Source Security · github.com/rajesamp"
           ]}
           ariaLabel="Introduction"
@@ -237,9 +238,10 @@ export default function HomePage() {
             },
             {
               name: "KCD Texas Speaker",
-              role: "Prometheus Observability · 2024",
+              role: "Acing the Prometheus Exam · 2024",
               imageSrc: "https://img.b2bpic.net/free-photo/spotlight-black-round-stage-with-dark-room_84443-8301.jpg",
-              imageAlt: "A spotlight on a black round stage with a dark room"
+              imageAlt: "A spotlight on a black round stage with a dark room",
+              href: "https://sessionize.com/s/rajeshsampathrajan/acing-the-prometheus-exam-a-kubernetes-observabili/92632"
             },
             {
               name: "Dallas Kubernetes Meetup",
@@ -271,11 +273,25 @@ export default function HomePage() {
 
       <div id="writing" data-webild-section="PostsEditorialGrid" data-webild-section-id="PostsEditorialGrid-1" data-section="writing">
         <PostsEditorialGrid
-          heavyTitle="Technical"
+          heavyTitle="Speaking &"
           serifTitle="Insights"
-          description="Short sample notes covering cloud governance, agent security, and large-scale data engineering. Visit LinkedIn for ongoing updates."
+          description="Observability talks from my Sessionize speaker profile alongside short notes covering cloud governance, agent security, and large-scale data engineering."
           ctaLabel="View LinkedIn Profile"
           ctaHref="https://www.linkedin.com/in/rajeshsampathrajan"
+          secondaryCtaLabel="Sessionize Profile"
+          secondaryCtaHref="https://sessionize.com/rajeshsampathrajan/"
+          featuredTalk={{
+            badge: "Sessionize Talk",
+            meta: "Kubernetes & Observability · KCD Texas",
+            title: "Acing the Prometheus Exam: A Kubernetes Observability Journey",
+            summary: "Insight into the Prometheus Certified Associate (PCA) Exam through real-world experience with observability tools—designed for DevOps Engineers, SREs, and sysadmin professionals deepening their understanding of monitoring and observability in cloud-native ecosystems.",
+            details: "Covers the importance of monitoring and observability in Kubernetes, Prometheus architecture including its storage engine, data model, and PromQL, plus hands-on examples configuring Prometheus for nodes, pods, and services.",
+            topics: ["Prometheus (PCA)", "PromQL", "Kubernetes", "DevOps & SRE", "Observability"],
+            primaryLabel: "View Session",
+            primaryHref: "https://sessionize.com/s/rajeshsampathrajan/acing-the-prometheus-exam-a-kubernetes-observabili/92632",
+            secondaryLabel: "Speaker Profile",
+            secondaryHref: "https://sessionize.com/rajeshsampathrajan/"
+          }}
           items={[
             {
               id: "tool-metadata-threat-model",
@@ -349,7 +365,7 @@ export default function HomePage() {
         <ContactFormPortrait
           heavyTitle="DIRECT"
           serifTitle="CONTACT"
-          description="Reach out regarding GCP cloud architecture, data platform modernization, or agentic AI security. You can also email me directly at rajk.samp@gmail.com."
+          description="Reach out regarding GCP cloud architecture, platform engineering, observability, data modernization, agentic AI security, or conference speaking. You can also email me directly at rajk.samp@gmail.com or connect via @rajksam."
           fields={[
             {
               name: "name",
@@ -383,7 +399,7 @@ export default function HomePage() {
           imageSrc={PROFILE_IMAGE_SRC}
           imageAlt="Rajeshkumar Sampathrajan"
           name="Rajeshkumar Sampathrajan"
-          role="GCP Cloud Architect · Dallas-Fort Worth, TX"
+          role="Engineering Manager & Cloud Architect · Dallas, TX"
         />
       </div>
     </>

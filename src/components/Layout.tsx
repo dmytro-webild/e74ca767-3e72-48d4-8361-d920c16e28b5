@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
+import SkyDriveEasterEgg from "@/components/easter-eggs/SkyDriveEasterEgg";
 
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="grain">
+      <SkyDriveEasterEgg />
       <header data-webild-section="Header">
         <NavbarMonogramSilver
           brand="RS | Rajeshkumar Sampathrajan"
@@ -58,6 +60,14 @@ export default function Layout() {
             {
               label: "GitHub / rajesamp",
               href: "https://github.com/rajesamp"
+            },
+            {
+              label: "Sessionize Profile",
+              href: "https://sessionize.com/rajeshsampathrajan/"
+            },
+            {
+              label: "X / @rajksam",
+              href: "https://x.com/rajksam"
             }
           ]}
         />
@@ -68,7 +78,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
           titleHeavy="Rajeshkumar Sampathrajan"
-          titleSerif="Cloud Architecture & AI Security"
+          titleSerif="Cloud Architecture, Observability & AI Security"
           pagesTitle="Navigation"
           pages={[
             {
@@ -105,6 +115,14 @@ export default function Layout() {
             {
               label: "GitHub",
               href: "https://github.com/rajesamp"
+            },
+            {
+              label: "Sessionize",
+              href: "https://sessionize.com/rajeshsampathrajan/"
+            },
+            {
+              label: "X / @rajksam",
+              href: "https://x.com/rajksam"
             },
             {
               label: "Email",

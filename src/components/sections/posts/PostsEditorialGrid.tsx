@@ -20,12 +20,28 @@ export type EditorialPost = {
   href: string;
 };
 
+export type FeaturedTalk = {
+  badge: string;
+  meta: string;
+  title: string;
+  summary: string;
+  details: string;
+  topics: string[];
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+};
+
 type PostsEditorialGridProps = {
   heavyTitle?: string;
   serifTitle?: string;
   description?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  featuredTalk?: FeaturedTalk;
   items?: EditorialPost[];
   ariaLabel?: string;
   className?: string;
@@ -37,6 +53,9 @@ const PostsEditorialGrid = ({
   description,
   ctaLabel = "Follow on LinkedIn",
   ctaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  featuredTalk,
   items = [],
   ariaLabel,
   className,
@@ -60,19 +79,101 @@ const PostsEditorialGrid = ({
                 {description}
               </p>
             )}
-            {ctaHref && (
-              <a
-                href={ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-link"
-              >
-                {ctaLabel}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
+            {(ctaHref || secondaryCtaHref) && (
+              <div className="flex flex-wrap items-center gap-5">
+                {ctaHref && (
+                  <a
+                    href={ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-link"
+                  >
+                    {ctaLabel}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                {secondaryCtaHref && secondaryCtaLabel && (
+                  <a
+                    href={secondaryCtaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-link text-foreground/80 hover:text-accent"
+                  >
+                    {secondaryCtaLabel}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>
+
+        {featuredTalk && (
+          <ColorBlockReveal
+            flow
+            direction="right"
+            colorClassName="bg-current"
+            delay={0.04}
+            className="mb-[var(--gap)] rounded-[var(--radius-card)]"
+            contentClassName="kit-card relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.5rem,3vw,2.5rem)]"
+          >
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
+                    {featuredTalk.badge}
+                  </span>
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-muted-foreground">
+                    {featuredTalk.meta}
+                  </span>
+                </div>
+                <h3 className="text-balance text-[clamp(1.35rem,2.1vw,1.9rem)] font-bold normal-case leading-[1.15] tracking-[-0.015em] text-foreground">
+                  {featuredTalk.title}
+                </h3>
+                <p className="text-pretty text-[length:var(--text-small)] leading-[1.6] text-foreground/85">
+                  {featuredTalk.summary}
+                </p>
+              </div>
+              <div className="flex flex-col gap-4 border-t border-border/70 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <p className="text-pretty text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
+                  {featuredTalk.details}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {featuredTalk.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="rounded-full border border-border bg-background/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-foreground/75"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <a
+                    href={featuredTalk.primaryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary !min-h-[2.5rem]"
+                  >
+                    {featuredTalk.primaryLabel}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                  {featuredTalk.secondaryHref && featuredTalk.secondaryLabel && (
+                    <a
+                      href={featuredTalk.secondaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-link text-foreground/80 hover:text-accent"
+                    >
+                      {featuredTalk.secondaryLabel}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </ColorBlockReveal>
+        )}
 
         <ul className="grid grid-cols-1 gap-[var(--gap)] md:grid-cols-2 lg:grid-cols-3">
           {items.map((post, index) => (

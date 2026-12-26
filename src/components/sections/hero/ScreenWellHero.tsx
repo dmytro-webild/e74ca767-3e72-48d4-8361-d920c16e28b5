@@ -12,6 +12,7 @@ import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 import Media from "@/components/kit/Media";
+import { triggerSkyDriveEasterEgg } from "@/components/easter-eggs/skyDriveEvent";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -218,7 +219,22 @@ const ScreenWellHero = ({
   const tickerRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const archRef = useRef<HTMLDivElement>(null);
+  const avatarClicksRef = useRef({ count: 0, timer: 0 });
   const [webglFailed, setWebglFailed] = useState(false);
+
+  const handleAvatarClick = () => {
+    const state = avatarClicksRef.current;
+    window.clearTimeout(state.timer);
+    state.count += 1;
+    if (state.count >= 3) {
+      state.count = 0;
+      triggerSkyDriveEasterEgg();
+      return;
+    }
+    state.timer = window.setTimeout(() => {
+      state.count = 0;
+    }, 900);
+  };
 
   const screensKey = screens.join("|");
 
@@ -784,10 +800,11 @@ ${waveGlsl}`)
           <div className="mx-auto flex w-full max-w-[68rem] flex-col items-center">
             {profileImageSrc && (
               <motion.div
+                onClick={handleAvatarClick}
                 initial={reduce ? false : { opacity: 0, scale: 0.72, filter: "blur(10px)" }}
                 animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 1.05, ease: EXPO_OUT, delay: introDelay }}
-                className="relative mb-[clamp(1rem,2.2svh,1.6rem)] flex size-[clamp(5.25rem,8vw,6.75rem)] items-center justify-center rounded-full"
+                className="pointer-events-auto relative mb-[clamp(1rem,2.2svh,1.6rem)] flex size-[clamp(5.25rem,8vw,6.75rem)] items-center justify-center rounded-full"
               >
                 <motion.div
                   aria-hidden="true"
