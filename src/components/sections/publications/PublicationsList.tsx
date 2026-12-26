@@ -17,12 +17,20 @@ export type PublicationItem = {
   venue?: string;
 };
 
+export type StandalonePaper = {
+  id: string;
+  label: string;
+  title: string;
+  authors?: string;
+};
+
 type PublicationsListProps = {
   heavyTitle?: string;
   serifTitle?: string;
   description?: string;
   scholarLabel?: string;
   scholarHref?: string;
+  standalonePapers?: StandalonePaper[];
   items?: PublicationItem[];
   ariaLabel?: string;
   className?: string;
@@ -34,6 +42,7 @@ const PublicationsList = ({
   description,
   scholarLabel = "View Google Scholar Profile",
   scholarHref,
+  standalonePapers = [],
   items = [],
   ariaLabel,
   className,
@@ -67,7 +76,7 @@ const PublicationsList = ({
     [indexedItems, selectedYear],
   );
 
-  if (items.length === 0) return null;
+  if (items.length === 0 && standalonePapers.length === 0) return null;
 
   return (
     <section
@@ -98,7 +107,45 @@ const PublicationsList = ({
           </div>
         </div>
 
-        <div className="mb-[clamp(1.5rem,3vw,2.25rem)] flex flex-wrap items-center justify-between gap-4">
+        {standalonePapers.length > 0 && (
+          <div className="mb-[clamp(2rem,4vw,3rem)] flex flex-col gap-4">
+            {standalonePapers.map((paper, idx) => (
+              <ColorBlockReveal
+                key={paper.id}
+                flow
+                direction="right"
+                colorClassName="bg-current"
+                delay={idx * 0.06}
+                className="rounded-[var(--radius-card)]"
+                contentClassName="kit-card relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)]"
+              >
+                <article className="flex flex-col items-start gap-3">
+                  <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
+                    {paper.label}
+                  </span>
+                  <h3 className="text-balance font-sans text-[clamp(1.15rem,1.55vw,1.4rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground [font-stretch:normal]">
+                    {paper.title}
+                  </h3>
+                  {paper.authors && (
+                    <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/75 [overflow-wrap:anywhere]">
+                      {paper.authors}
+                    </p>
+                  )}
+                </article>
+              </ColorBlockReveal>
+            ))}
+          </div>
+        )}
+
+        {standalonePapers.length > 0 && items.length > 0 && (
+          <p className="mb-3 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-muted-foreground">
+            Google Scholar Articles
+          </p>
+        )}
+
+        {items.length > 0 && (
+          <>
+            <div className="mb-[clamp(1.5rem,3vw,2.25rem)] flex flex-wrap items-center justify-between gap-4">
           <div role="tablist" aria-label="Filter publications by year" className="flex flex-wrap items-center gap-2">
             {yearOptions.map((option) => {
               const active = selectedYear === option.label;
@@ -181,6 +228,8 @@ const PublicationsList = ({
             </li>
           ))}
         </ol>
+          </>
+        )}
 
         {scholarHref && (
           <ColorBlockReveal
