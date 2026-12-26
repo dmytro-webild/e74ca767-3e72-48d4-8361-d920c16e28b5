@@ -26,8 +26,8 @@ const clean = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""
 
 const defaultItems: GalleryItem[] = [
   { imageSrc: "https://images.pexels.com/photos/1268855/pexels-photo-1268855.jpeg?auto=compress&w=1200", caption: "2024 · Arrival day", orientation: "landscape" },
-  { imageSrc: "https://images.pexels.com/photos/1268871/pexels-photo-1268871.jpeg?auto=compress&w=1200", caption: "2025 · The coast", orientation: "portrait" },
-  { imageSrc: "https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg?auto=compress&w=1200", caption: "2025 · Dinner on board", orientation: "landscape" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/shanghai-china-june-2-urban-architectures-with-city-skyline-june-2-2012-shanghai-china-shanghai-is-largest-city-by-population-world-with-23-million-as-2010_649448-2080.jpg", caption: "2025 · The coast", orientation: "portrait" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/representation-user-experience-interface-design_23-2150165975.jpg", caption: "2025 · Dinner on board", orientation: "landscape" },
 ];
 
 const Statement = ({ text, emphasis }: { text: string; emphasis: string[] }) => {
