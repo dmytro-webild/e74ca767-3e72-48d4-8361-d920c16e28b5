@@ -57,7 +57,7 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="HIGH PERFORMANCE"
           titleSerif="ON AND OFF THE TRACK."
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg?_wi=2"
           imageAlt="Rajeshkumar Sampathrajan in racing car cockpit"
           pagesTitle="Navigation"
           pages={[
