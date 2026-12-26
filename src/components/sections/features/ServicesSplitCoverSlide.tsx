@@ -76,11 +76,11 @@ const ServicesSplitCoverSlide = ({
       <div
         ref={splitRef}
         style={{ top: `min(0px, 100svh - ${splitH}px)` }}
-        className="sticky z-0 flex min-h-svh flex-col overflow-hidden bg-secondary text-secondary-foreground lg:h-svh">
-        <div className="relative mx-auto my-auto w-[var(--container)] py-[var(--section-space)] lg:py-0">
-          <ul className={cn("grid grid-cols-1 gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-[clamp(3rem,8vw,4rem)]", count > 2 && "sm:grid-cols-2", columns(count), count > 1 && "lg:divide-x lg:divide-current/15")}>
+        className="sticky z-0 flex min-h-svh flex-col justify-center overflow-hidden bg-secondary text-secondary-foreground lg:h-svh">
+        <div className="relative mx-auto w-[var(--container)] py-[clamp(3.5rem,7svh,5rem)]">
+          <ul className={cn("grid grid-cols-1 gap-y-[clamp(2.75rem,6vw,4rem)]", count > 2 && "sm:grid-cols-2", columns(count), count > 1 && "lg:gap-x-0 lg:divide-x lg:divide-current/15")}>
             {offers.map((offer, i) => (
-                <li key={i} className={cn("flex min-w-0 flex-col items-start gap-[clamp(1.5rem,3vw,2.5rem)] text-left", count === 2 && "lg:flex-row lg:items-end", count === 2 && i === 0 && "lg:pr-[clamp(2rem,5vw,4.5rem)]")}>
+                <li key={offer.title} className={cn("flex min-w-0 flex-col items-start gap-[clamp(1.25rem,2.6svh,2rem)] text-left", count > 1 && "lg:px-[clamp(1.5rem,3.5vw,3.5rem)] lg:first:pl-0 lg:last:pr-0")}>
                   {offer.imageSrc && (
                     <ColorBlockReveal
                       src={offer.imageSrc}
@@ -88,18 +88,18 @@ const ServicesSplitCoverSlide = ({
                       direction="right"
                       colorClassName="bg-current"
                       delay={i * 0.12}
-                      contentClassName="object-top"
-                      className={cn("aspect-[4/5] w-[min(15rem,64%)] shrink-0 [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%,0_14.4%)]", count === 2 && "lg:w-[clamp(11rem,18vw,17rem)]", count > 2 && "lg:w-[min(15rem,80%)]")}
+                      contentClassName="object-center"
+                      className={cn("aspect-[16/10] w-full max-w-[30rem] shrink-0 overflow-hidden [clip-path:polygon(7%_0,100%_0,100%_100%,0_100%,0_11.2%)]", count === 2 && "lg:max-h-[34svh]", count > 2 && "lg:aspect-[4/3]")}
                     />
                   )}
-                  <div className="flex w-full min-w-0 flex-1 flex-col items-start [container-type:inline-size]">
+                  <div className="flex w-full min-w-0 flex-col items-start [container-type:inline-size]">
                   <JetexTitle
                     as="h3"
                     serif={offer.serif}
                     heavy={offer.title}
                     serifFirst
                     delay={0.2 + i * 0.12}
-                    className="text-[length:min(var(--text-h1),24cqi)]"
+                    className="w-full text-[length:min(var(--text-h2),10.2cqi)] leading-[0.94] [overflow-wrap:normal]"
                   />
                   {offer.description && (
                     <motion.p
@@ -107,13 +107,13 @@ const ServicesSplitCoverSlide = ({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.6 }}
                       transition={{ duration: kit.base, ease: kit.ease, delay: 0.4 + i * 0.12 }}
-                      className="mt-4 max-w-[19em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere]"
+                      className="mt-4 max-w-[34ch] text-pretty text-[length:var(--text-body)] leading-[1.5] opacity-75"
                     >
                       {offer.description}
                     </motion.p>
                   )}
                   {offer.href && (
-                    <a href={offer.href} className="btn-link mt-6">
+                    <a href={offer.href} className="btn-link mt-5">
                       {offer.linkText ?? linkText}
                       <svg aria-hidden viewBox="0 0 12 12" className="size-3 fill-none stroke-current stroke-[1.5]">
                         <path d="M3 9 9 3M4 3h5v5" />

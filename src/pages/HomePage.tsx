@@ -4,6 +4,7 @@ import ProjectsCinematicTunnel from "@/components/sections/projects/ProjectsCine
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import TeamChamferTiles from "@/components/sections/team/TeamChamferTiles";
+import PostsEditorialGrid from "@/components/sections/posts/PostsEditorialGrid";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
@@ -52,11 +53,11 @@ export default function HomePage() {
             "https://img.b2bpic.net/free-photo/hallway-building_23-2149397571.jpg"
           ]}
           marquee={[
-            "I architected a multi-tenant GCP Central Landing Zone at Charles Schwab migrating 11 tenant teams and 10K+ datasets to BigQuery with zero data loss",
-            "CRA2 — Change Risk Advisor is a fail-closed security architecture I designed for tool-using agents that treats prompts, memory, and tool outputs as untrusted inputs",
-            "SENTINEL-TPD closes the client-side Model Context Protocol metadata trust gap by classifying tool registration metadata as untrusted Layer-4 input",
-            "I architected the Secure Google ADK Platform on Cloud Run using Terraform and GitHub Actions with separated security and runtime projects",
-            "I previously led a 500+ TB SIEM platform migration to GCP in 7 days and refactored legacy Java migration tooling to Go"
+            "Cloud Security Engineering · Dallas-Fort Worth",
+            "Zero-Trust Agentic AI Architectures",
+            "Multi-Tenant Landing Zones & Governance",
+            "Kubernetes · Terraform · Policy-as-Code",
+            "Open-Source Security · github.com/rajesamp"
           ]}
           ariaLabel="Introduction"
         />
@@ -68,25 +69,25 @@ export default function HomePage() {
             {
               serif: "AI",
               title: "SECURITY",
-              description: "I design fail-closed guardrails, M0–M4 severity models, and MCP tool-poisoning defenses for tool-using AI agents.",
-              imageSrc: "https://img.b2bpic.net/free-photo/software-developer-data-center-using-artificial-intelligence_482257-106967.jpg",
-              imageAlt: "Cloud security engineer working inside a modern data center",
+              description: "Fail-closed runtime guardrails, severity-tiered policies, and MCP tool-poisoning defense for autonomous agents.",
+              imageSrc: "photo://dark cybersecurity command screen showing neural network threat shield and encrypted code",
+              imageAlt: "Cybersecurity interface illustrating AI agent guardrails and threat detection",
               href: "https://github.com/rajesamp",
               linkText: "View GitHub"
             },
             {
               serif: "CLOUD",
               title: "PLATFORMS",
-              description: "I architect multi-tenant GCP landing zones and Python/GCS workflows that improved on-prem copy throughput by 67%.",
-              imageSrc: "https://img.b2bpic.net/free-photo/secure-storage-cloud_1048-2440.jpg",
-              imageAlt: "Secure storage in the cloud",
+              description: "Multi-tenant GCP foundations, hybrid networking, and high-throughput ingestion built for regulated enterprises.",
+              imageSrc: "photo://modern hyperscale cloud server racks with cool blue fiber optic lighting in data center",
+              imageAlt: "Enterprise cloud server racks and high-speed fiber optic infrastructure",
               href: "#projects",
               linkText: "View Projects"
             }
           ]}
-          coverImageSrc="https://img.b2bpic.net/free-photo/glowing-blue-office-desk-with-modern-technology-generated-by-ai_188544-25964.jpg"
-          coverImageAlt="Modern cloud architecture workstation illuminated in blue light"
-          caption="18+ Years · Cloud Architecture, Data Modernization & Security"
+          coverImageSrc="photo://enterprise data center aisle with illuminated glass server racks and blue optical cables"
+          coverImageAlt="Enterprise cloud infrastructure aisle with illuminated server racks and optical cables"
+          caption="Cloud Architecture · Data Modernization · Security Engineering"
           linkText="Explore"
         />
       </div>
@@ -97,60 +98,54 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GallerySidewaysColourRun" data-webild-section-id="GallerySidewaysColourRun-1" data-section="gallery" data-scene data-gallery>
         <GallerySidewaysColourRun
-          statement="I bring 18+ years of experience spanning enterprise cloud architecture, data platform modernization, and cloud security for Fortune 500 financial services and technology clients."
+          statement="From early enterprise ETL systems to multi-tenant landing zones and fail-closed agent guardrails, each chapter focused on reliability under scale."
           statementEmphasis={[
-            "architecture",
-            "modernization",
-            "security"
+            "multi-tenant",
+            "fail-closed",
+            "scale"
           ]}
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/architecture-interior-office-building-lobby-hotel-lobby-modern_1417-1305.jpg",
-              imageAlt: "architecture interior office building lobby hotel lobby modern",
-              caption: "2023–Present · Charles Schwab: Central Landing Zone for 11 tenant teams",
+              imageSrc: "photo://modern glass corporate financial headquarters interior atrium in daylight",
+              imageAlt: "Modern glass financial headquarters interior representing enterprise cloud leadership",
+              caption: "2023–Present · Charles Schwab",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg?_wi=1",
-              imageAlt: "Technician walking in data center monitoring systems to identify errors",
-              caption: "2024 · KCD Texas Speaker: Kubernetes observability with Prometheus",
+              imageSrc: "photo://security operations center monitors displaying real-time network telemetry",
+              imageAlt: "Security operations center screens displaying network telemetry and threat metrics",
+              caption: "2021–2022 · Mphasis — SIEM Delivery",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/oriental-background-shanghai-blue-river-street_1417-1285.jpg",
-              imageAlt: "oriental background shanghai blue river street",
-              caption: "2022–2023 · McKinsey & Company: Multi-cloud landing zones and policy-as-code",
+              imageSrc: "photo://executive strategy boardroom with minimalist glass walls and city view",
+              imageAlt: "Minimalist glass strategy boardroom overlooking a financial city skyline",
+              caption: "2022–2023 · McKinsey & Company",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/3d-render-network-communications-with-flowing-connecting-lines-dots_1048-13580.jpg",
-              imageAlt: "3D render of a network communications with flowing connecting lines and dots",
-              caption: "2021–2022 · Mphasis: 500+ TB SIEM platform migration in 7 days",
+              imageSrc: "photo://minimalist software engineering workstation displaying code and terminal logs",
+              imageAlt: "Engineering workstation displaying security terminal logs and source code",
+              caption: "2026 · Runtime Guardrail Research",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/pc-desk-empty-photovoltaics-factory-used-data-analysis-reviewing-system-metrics_482257-132168.jpg",
-              imageAlt: "Pc on desk in empty photovoltaics factory used for data analysis and reviewing system metrics for",
-              caption: "2020–2021 · Tredence: Hadoop to Snowflake and GCP ML serving layer",
+              imageSrc: "photo://dark modern analytics screen showing distributed data pipeline graphs",
+              imageAlt: "Analytics monitor showing distributed cloud data pipeline graphs",
+              caption: "2020–2021 · Tredence — ML & Analytics",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-working-data-center-housing-advanced-data-storage-infrastructure_482257-112697.jpg",
-              imageAlt: "Woman working in data center housing advanced data storage infrastructure",
-              caption: "2013–2018 · DMI: AWS PCI-DSS pipelines for Worldpay and Virgin RED",
+              imageSrc: "photo://engineers reviewing cloud architecture diagrams on wide monitors in office",
+              imageAlt: "Engineers reviewing cloud architecture diagrams on dual monitors",
+              caption: "2013–2018 · DMI — Payments & Retail",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/abstract-binary-code-background_1048-6821.jpg",
-              imageAlt: "Abstract binary code background",
-              caption: "2026 · SENTINEL-TPD: MCP tool-poisoning defense for agent clients",
+              imageSrc: "photo://sleek enterprise data center corridor with illuminated server cabinets",
+              imageAlt: "Enterprise data center corridor with illuminated server cabinets",
+              caption: "2008–2013 · HP, TCS & Wipro",
               orientation: "portrait"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-psd/3d-icon-illustration-security-token-cyber-security_629802-155.jpg",
-              imageAlt: "3D Icon Illustration Security Token Cyber Security",
-              caption: "2008–2013 · HP, TCS & Wipro: Enterprise ETL and production systems",
-              orientation: "landscape"
             }
           ]}
         />
@@ -158,20 +153,20 @@ export default function HomePage() {
 
       <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">
         <PricingSilverTiers
-          heavyTitle="Resume"
-          serifTitle="Impact Metrics"
-          description="Selected outcomes verified directly across my professional experience and open-source AI security projects."
+          heavyTitle="Key"
+          serifTitle="Outcomes"
+          description="Measurable engineering outcomes across enterprise cloud governance, large-scale data moves, and AI security testing."
           items={[
             {
-              name: "Cloud Security & Governance",
+              name: "Governance & Policy",
               price: "70%",
               period: "fewer manual compliance reviews",
-              description: "I enforce least-privilege IAM, encryption, and policy-as-code automation across regulated cloud platforms.",
+              description: "Automated controls embedded directly into CI/CD pipelines and Kubernetes clusters.",
               features: [
-                "Central Landing Zone IAM & VPC",
                 "VPC Service Controls & KMS",
-                "OPA/Gatekeeper policy on GKE",
-                "Trivy, Checkov & cosign signing"
+                "OPA/Gatekeeper on GKE",
+                "Trivy, Checkov & cosign signing",
+                "Least-privilege IAM baselines"
               ],
               cta: {
                 text: "View Projects",
@@ -179,32 +174,32 @@ export default function HomePage() {
               }
             },
             {
-              name: "Data Platform Modernization",
+              name: "Migration Scale",
               price: "10K+",
-              period: "datasets migrated with zero data loss",
-              description: "I lead petabyte-scale migrations from on-premise Teradata and Hadoop environments into Google BigQuery.",
+              period: "datasets moved with zero loss",
+              description: "High-throughput transfers from legacy warehouses into modern cloud platforms.",
               features: [
-                "11 tenant teams at Charles Schwab",
-                "500+ TB SIEM delivered in 7 days",
                 "67% faster GCS copy throughput",
-                "40% faster Airflow DAG execution"
+                "40% faster Airflow DAG runs",
+                "500+ TB SIEM cutover in 7 days",
+                "Hybrid Partner Interconnect"
               ],
               featured: true,
-              badge: "Charles Schwab",
+              badge: "Enterprise Scale",
               cta: {
                 text: "Get in Touch",
                 href: "#contact-form-portrait"
               }
             },
             {
-              name: "Agentic AI Security",
+              name: "Verification Depth",
               price: "41",
-              period: "FMEA failure scenarios verified",
-              description: "I architect fail-closed guardrails and supply-chain hardening for production Google ADK and MCP agent systems.",
+              period: "FMEA scenarios validated",
+              description: "Structured failure-mode testing for tool-using agents and grounding pipelines.",
               features: [
-                "M0–M4 runtime severity model",
-                "SENTINEL-TPD Layer-4 inspection",
-                "Vertex AI grounding & RAG apps",
+                "Pre-provisioning security gates",
+                "Memory-write sanitization",
+                "Vertex AI grounding & RAG",
                 "Prometheus & OpenTelemetry"
               ],
               cta: {
@@ -243,14 +238,14 @@ export default function HomePage() {
             {
               name: "KCD Texas Speaker",
               role: "Prometheus Observability · 2024",
-              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg?_wi=2",
-              imageAlt: "Technician walking in data center monitoring systems to identify errors"
+              imageSrc: "photo://dark conference stage with glowing podium microphone and empty auditorium lights",
+              imageAlt: "Illuminated conference stage podium prepared for a technical keynote"
             },
             {
               name: "Dallas Kubernetes Meetup",
               role: "Volunteer Technical Leader · CNCF",
-              imageSrc: "https://img.b2bpic.net/free-photo/multiethnic-women-discussing-new-strategies-green-screen_482257-124053.jpg",
-              imageAlt: "Multiethnic women discussing new strategies next to green screen"
+              imageSrc: "photo://minimalist glowing blue hexagonal geometric network structure representing containers",
+              imageAlt: "Geometric blue network lattice representing Kubernetes container orchestration"
             },
             {
               name: "Google Cloud Certified",
@@ -261,8 +256,8 @@ export default function HomePage() {
             {
               name: "CNCF & HashiCorp",
               role: "CKAD · Prometheus · Terraform",
-              imageSrc: "https://img.b2bpic.net/free-photo/engineer-working-multi-monitor-chroma-key-pc-server-farm_482257-118339.jpg",
-              imageAlt: "Engineer working at multi monitor chroma key PC in server farm"
+              imageSrc: "photo://clean modern minimalist desk with laptop showing terminal infrastructure code",
+              imageAlt: "Minimalist workstation displaying infrastructure as code on a laptop screen"
             },
             {
               name: "Multi-Cloud & Data",
@@ -274,11 +269,53 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="writing" data-webild-section="PostsEditorialGrid" data-webild-section-id="PostsEditorialGrid-1" data-section="writing">
+        <PostsEditorialGrid
+          heavyTitle="Technical"
+          serifTitle="Insights"
+          description="Short sample notes covering cloud governance, agent security, and large-scale data engineering. Visit LinkedIn for ongoing updates."
+          ctaLabel="View LinkedIn Profile"
+          ctaHref="https://www.linkedin.com/in/rajeshsampathrajan"
+          items={[
+            {
+              id: "tool-metadata-threat-model",
+              tag: "Agent Security",
+              readTime: "4 min read",
+              title: "Why Tool Metadata Belongs in Your Threat Model",
+              summary: "How registration-time descriptions and schemas widen the prompt-injection surface when autonomous agents call external tools.",
+              imageSrc: "photo://abstract dark cybersecurity shield made of geometric glass planes and light",
+              imageAlt: "Abstract dark geometric glass shield representing AI runtime security",
+              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+            },
+            {
+              id: "separating-security-runtime",
+              tag: "Cloud Governance",
+              readTime: "5 min read",
+              title: "Separating Security and Runtime Projects on GCP",
+              summary: "Practical patterns for isolating KMS keys, CI/CD identities, and audit logs from fast-moving application workloads.",
+              imageSrc: "photo://minimalist dark server rack hardware with blue status lights close up",
+              imageAlt: "Close-up of dark server rack hardware with subtle blue status indicators",
+              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+            },
+            {
+              id: "petabyte-cloud-moves",
+              tag: "Data Modernization",
+              readTime: "4 min read",
+              title: "Throughput Lessons from Petabyte Cloud Moves",
+              summary: "Real bottlenecks rarely appear in synthetic tests—why concurrency tuning, checksums, and staged cutovers protect zero-loss migrations.",
+              imageSrc: "photo://abstract dark flowing light trails representing high speed data streams",
+              imageAlt: "Abstract flowing light trails representing high-throughput data streams",
+              href: "https://www.linkedin.com/in/rajeshsampathrajan"
+            }
+          ]}
+        />
+      </div>
+
       <div id="process-two-voice-steps" data-webild-section="ProcessTwoVoiceSteps" data-webild-section-id="ProcessTwoVoiceSteps-1" data-section="process-two-voice-steps">
         <ProcessTwoVoiceSteps
           title="Career"
           serifTitle="Experience"
-          description="My 18+ years of IT experience span financial services, management consulting, payments, telecom, and enterprise data engineering."
+          description="Roles across financial services, management consulting, payments, telecom, and enterprise data engineering."
           items={[
             {
               title: "Charles Schwab",
@@ -312,7 +349,7 @@ export default function HomePage() {
         <ContactFormPortrait
           heavyTitle="DIRECT"
           serifTitle="CONTACT"
-          description="Reach out regarding GCP cloud architecture, data platform modernization, or agentic AI security. You can also contact me directly at rajk.samp@gmail.com or +1 9252002042."
+          description="Reach out regarding GCP cloud architecture, data platform modernization, or agentic AI security. You can also email me directly at rajk.samp@gmail.com."
           fields={[
             {
               name: "name",
