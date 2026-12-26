@@ -49,7 +49,7 @@ export default function HomePage() {
             "https://img.b2bpic.net/free-photo/clouds-connect-technology-men-download-nature-ideas-generated-by-ai_188544-26087.jpg",
             "https://img.b2bpic.net/free-photo/abstract-data-visualization_23-2152020933.jpg",
             "https://img.b2bpic.net/free-photo/specialist-talking-mic-technology-summit-explaining-impact-ai-technology_482257-113316.jpg",
-            "photo://modern cloud data center server corridor blue lighting"
+            "https://img.b2bpic.net/free-photo/hallway-building_23-2149397571.jpg"
           ]}
           marquee={[
             "I architected a multi-tenant GCP Central Landing Zone at Charles Schwab migrating 11 tenant teams and 10K+ datasets to BigQuery with zero data loss",
@@ -129,8 +129,8 @@ export default function HomePage() {
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/glowing-blue-office-desk-with-modern-technology-generated-by-ai_188544-25964.jpg",
-              imageAlt: "Cloud engineering workstation running data workflows",
+              imageSrc: "https://img.b2bpic.net/free-photo/pc-desk-empty-photovoltaics-factory-used-data-analysis-reviewing-system-metrics_482257-132168.jpg",
+              imageAlt: "Pc on desk in empty photovoltaics factory used for data analysis and reviewing system metrics for",
               caption: "2020–2021 · Tredence: Hadoop to Snowflake and GCP ML serving layer",
               orientation: "landscape"
             },
@@ -141,8 +141,8 @@ export default function HomePage() {
               orientation: "landscape"
             },
             {
-              imageSrc: "photo://dark server rack glowing blue lights cybersecurity",
-              imageAlt: "Secured server infrastructure for MCP runtime guardrails",
+              imageSrc: "https://img.b2bpic.net/free-photo/abstract-binary-code-background_1048-6821.jpg",
+              imageAlt: "Abstract binary code background",
               caption: "2026 · SENTINEL-TPD: MCP tool-poisoning defense for agent clients",
               orientation: "portrait"
             },
@@ -225,20 +225,20 @@ export default function HomePage() {
             {
               name: "Efficiency Champion",
               role: "Award · Q2 2024",
-              imageSrc: "photo://modern cloud data center server corridor blue lighting",
-              imageAlt: "Cloud data center corridor representing operational efficiency"
+              imageSrc: "https://img.b2bpic.net/free-photo/pristine-quiet-hallways-scientific-research-facility-speak-innovation-discovery_91128-4693.jpg",
+              imageAlt: "The pristine and quiet hallways of a scientific research facility speak of innovation and discovery"
             },
             {
               name: "Technology Services Champion",
               role: "Award · Q3 2024",
-              imageSrc: "photo://minimal dark glass corporate office architecture dusk",
-              imageAlt: "Corporate glass architecture representing technology leadership"
+              imageSrc: "https://img.b2bpic.net/free-photo/office-building-eith-stairs_116348-49.jpg",
+              imageAlt: "Office building eith stairs"
             },
             {
               name: "Globee Awards Winner",
               role: "Information Technology · 2023",
-              imageSrc: "photo://minimalist award trophy dark reflective background",
-              imageAlt: "Minimalist technology award trophy on a dark surface"
+              imageSrc: "https://img.b2bpic.net/free-photo/view-silver-cup-trophy_23-2149458763.jpg",
+              imageAlt: "View of silver cup trophy"
             },
             {
               name: "KCD Texas Speaker",
@@ -249,26 +249,26 @@ export default function HomePage() {
             {
               name: "Dallas Kubernetes Meetup",
               role: "Volunteer Technical Leader · CNCF",
-              imageSrc: "photo://software engineers workshop conference presentation dark stage",
-              imageAlt: "Engineers collaborating during a Kubernetes community meetup"
+              imageSrc: "https://img.b2bpic.net/free-photo/multiethnic-women-discussing-new-strategies-green-screen_482257-124053.jpg",
+              imageAlt: "Multiethnic women discussing new strategies next to green screen"
             },
             {
               name: "Google Cloud Certified",
               role: "PCA · PDE · ACE",
-              imageSrc: "photo://cloud computing network nodes visualization dark blue",
-              imageAlt: "Cloud network topology visualization in dark blue tones"
+              imageSrc: "https://img.b2bpic.net/free-photo/digital-techno-background-with-connecting-lines-dots_1048-6172.jpg",
+              imageAlt: "Digital techno background with connecting lines and dots"
             },
             {
               name: "CNCF & HashiCorp",
               role: "CKAD · Prometheus · Terraform",
-              imageSrc: "photo://container orchestration terminal monitor dark workspace",
-              imageAlt: "Dark workstation displaying container and infrastructure tooling"
+              imageSrc: "https://img.b2bpic.net/free-photo/engineer-working-multi-monitor-chroma-key-pc-server-farm_482257-118339.jpg",
+              imageAlt: "Engineer working at multi monitor chroma key PC in server farm"
             },
             {
               name: "Multi-Cloud & Data",
               role: "SnowPro · AZ-305 · CCA 175",
-              imageSrc: "photo://enterprise database architecture glowing screen dark room",
-              imageAlt: "Enterprise multi-cloud data architecture display in dark room"
+              imageSrc: "https://img.b2bpic.net/free-photo/cloud-storage-background-remixed-from-public-domain-by-nasa_53876-104240.jpg",
+              imageAlt: "Cloud storage background, remixed from public domain by Nasa"
             }
           ]}
         />
