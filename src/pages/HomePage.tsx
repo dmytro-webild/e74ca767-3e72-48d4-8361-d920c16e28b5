@@ -111,7 +111,7 @@ export default function HomePage() {
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg?_wi=1",
               imageAlt: "Technician walking in data center monitoring systems to identify errors",
               caption: "2024 · KCD Texas Speaker: Kubernetes observability with Prometheus",
               orientation: "portrait"
@@ -243,7 +243,7 @@ export default function HomePage() {
             {
               name: "KCD Texas Speaker",
               role: "Prometheus Observability · 2024",
-              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/technician-walking-data-center-monitoring-systems-identify-errors_482257-122313.jpg?_wi=2",
               imageAlt: "Technician walking in data center monitoring systems to identify errors"
             },
             {
