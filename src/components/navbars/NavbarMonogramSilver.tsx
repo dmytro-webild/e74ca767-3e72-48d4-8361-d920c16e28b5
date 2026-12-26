@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -20,6 +21,7 @@ type NavbarMonogramSilverProps = {
   logoSrc?: string;
   monogram?: string[];
   navItems?: NavItem[];
+  quickLink?: NavItem;
   primaryButton?: Button;
   contact?: ContactItem[];
   contactTitle?: string;
@@ -45,6 +47,7 @@ const DEFAULT_ITEMS: NavItem[] = [
 const DOT_GRID = Array.from({ length: 9 }, (_, i) => i);
 
 const isExternalHref = (href: string) => /^https?:\/\//i.test(href);
+const isInternalRoute = (href: string) => href.startsWith("/");
 
 const lightness = (color: string) => {
   const n = color.match(/-?[\d.]+/g)?.map(Number) ?? [];
@@ -95,6 +98,7 @@ const NavbarMonogramSilver = ({
   logoSrc,
   monogram = DEFAULT_MONOGRAM,
   navItems = DEFAULT_ITEMS,
+  quickLink,
   primaryButton = { text: "Business enquiries", href: "#contact" },
   contact = [],
   contactTitle = "Contact",
@@ -102,6 +106,7 @@ const NavbarMonogramSilver = ({
   closeText = "Close",
 }: NavbarMonogramSilverProps) => {
   const reduce = useReducedMotion();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
@@ -109,12 +114,19 @@ const NavbarMonogramSilver = ({
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
   const light = useLightUnder(logoRef, menuRef);
+  const quickLinkActive = quickLink ? location.pathname === quickLink.href : false;
 
   return (
     <>
-      <a
+      <Link
         ref={logoRef}
-        href="#"
+        to="/"
+        onClick={() => {
+          close();
+          if (location.pathname === "/") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }}
         aria-label={brand}
         data-nav-chrome
         className={cn(
@@ -131,9 +143,40 @@ const NavbarMonogramSilver = ({
             ))}
           </svg>
         )}
-      </a>
+      </Link>
 
       <nav aria-label="Main" data-nav-chrome className="fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] lg:right-[1rem]">
+        {quickLink && (
+          <Link
+            to={quickLink.href}
+            onClick={close}
+            aria-current={quickLinkActive ? "page" : undefined}
+            className={cn(
+              "inline-flex h-[3rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-button)] border px-2.5 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] backdrop-blur-[6px] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3.5 sm:tracking-[0.14em]",
+              open
+                ? quickLinkActive
+                  ? "border-accent bg-accent/20 text-accent"
+                  : "border-deep-foreground/35 bg-deep/40 text-deep-foreground hover:border-accent hover:text-accent"
+                : light.menu
+                  ? quickLinkActive
+                    ? "border-secondary-foreground bg-secondary-foreground text-secondary"
+                    : "border-secondary-foreground/35 bg-secondary/20 text-secondary-foreground hover:border-secondary-foreground"
+                  : quickLinkActive
+                    ? "border-accent/80 bg-accent/18 text-accent"
+                    : "border-foreground/35 bg-background/25 text-foreground hover:border-accent/80 hover:text-accent",
+            )}
+          >
+            <span className={cn("size-1.5 shrink-0 rounded-full", quickLinkActive ? "bg-current" : "bg-accent")} aria-hidden="true" />
+            {quickLink.href === "/ai" ? (
+              <>
+                <span aria-hidden="true" className="sm:hidden">AI</span>
+                <span className="sr-only sm:not-sr-only">{quickLink.name}</span>
+              </>
+            ) : (
+              <span>{quickLink.name}</span>
+            )}
+          </Link>
+        )}
         {primaryButton && (
           <div
             inert={open}
@@ -236,19 +279,15 @@ const NavbarMonogramSilver = ({
                 </div>
 
                 <ul className="grid grid-cols-1 gap-[clamp(0.65rem,1.2vw,0.9rem)] sm:grid-cols-2 lg:grid-cols-4">
-                  {navItems.map((item, i) => (
-                    <motion.li
-                      key={`${item.href}-${item.name}`}
-                      initial={reduce ? false : { opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.1 + i * 0.04 }}
-                      className="min-w-0"
-                    >
-                      <a
-                        href={item.href}
-                        onClick={close}
-                        className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-deep-foreground/12 bg-deep/60 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-card/80 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_35%,transparent)] focus-visible:border-accent focus-visible:outline-none"
-                      >
+                  {navItems.map((item, i) => {
+                    const internal = isInternalRoute(item.href);
+                    const isActive = internal && !item.href.includes("#") && location.pathname === item.href;
+                    const cardClassName = cn(
+                      "group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border bg-deep/60 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-card/80 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_35%,transparent)] focus-visible:border-accent focus-visible:outline-none",
+                      isActive ? "border-accent/70 bg-accent/12" : "border-deep-foreground/12",
+                    );
+                    const cardContent = (
+                      <>
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent/80 via-foreground/60 to-transparent transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100"
@@ -265,9 +304,38 @@ const NavbarMonogramSilver = ({
                         <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-deep-foreground transition-colors duration-300 group-hover:text-foreground">
                           {item.name}
                         </span>
-                      </a>
-                    </motion.li>
-                  ))}
+                      </>
+                    );
+
+                    return (
+                      <motion.li
+                        key={`${item.href}-${item.name}`}
+                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.1 + i * 0.04 }}
+                        className="min-w-0"
+                      >
+                        {internal ? (
+                          <Link
+                            to={item.href}
+                            onClick={close}
+                            aria-current={isActive ? "page" : undefined}
+                            className={cardClassName}
+                          >
+                            {cardContent}
+                          </Link>
+                        ) : (
+                          <a
+                            href={item.href}
+                            onClick={close}
+                            className={cardClassName}
+                          >
+                            {cardContent}
+                          </a>
+                        )}
+                      </motion.li>
+                    );
+                  })}
 
                   {primaryButton && (
                     <motion.li
@@ -276,24 +344,45 @@ const NavbarMonogramSilver = ({
                       transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.1 + navItems.length * 0.04 }}
                       className="min-w-0"
                     >
-                      <a
-                        href={primaryButton.href}
-                        onClick={close}
-                        className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-accent/45 bg-accent/15 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/25 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:border-accent focus-visible:outline-none"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[0.14em] text-accent">
-                            Direct
+                      {isInternalRoute(primaryButton.href) ? (
+                        <Link
+                          to={primaryButton.href}
+                          onClick={close}
+                          className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-accent/45 bg-accent/15 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/25 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:border-accent focus-visible:outline-none"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[0.14em] text-accent">
+                              Direct
+                            </span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </div>
+                          <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-foreground">
+                            {primaryButton.text}
                           </span>
-                          <ArrowUpRight
-                            aria-hidden="true"
-                            className="size-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          />
-                        </div>
-                        <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-foreground">
-                          {primaryButton.text}
-                        </span>
-                      </a>
+                        </Link>
+                      ) : (
+                        <a
+                          href={primaryButton.href}
+                          onClick={close}
+                          className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-accent/45 bg-accent/15 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/25 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:border-accent focus-visible:outline-none"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[0.14em] text-accent">
+                              Direct
+                            </span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </div>
+                          <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-foreground">
+                            {primaryButton.text}
+                          </span>
+                        </a>
+                      )}
                     </motion.li>
                   )}
                 </ul>

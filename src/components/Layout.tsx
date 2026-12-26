@@ -1,52 +1,88 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 import SkyDriveEasterEgg from "@/components/easter-eggs/SkyDriveEasterEgg";
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    const id = hash.slice(1);
+    let attempts = 0;
+    let timer = 0;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (attempts < 12) {
+        attempts += 1;
+        timer = window.setTimeout(scrollToTarget, 80);
+      }
+    };
+
+    scrollToTarget();
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="grain">
       <SkyDriveEasterEgg />
       <header data-webild-section="Header">
         <NavbarMonogramSilver
           brand="RS | Rajeshkumar Sampathrajan"
+          quickLink={{
+            name: "AI Projects",
+            href: "/ai"
+          }}
           navItems={[
             {
               name: "Overview",
-              href: "#hero"
+              href: "/#hero"
             },
             {
               name: "Focus",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Projects",
-              href: "#projects"
+              href: "/#projects"
+            },
+            {
+              name: "AI Projects",
+              href: "/ai"
             },
             {
               name: "Experience",
-              href: "#process-two-voice-steps"
+              href: "/#process-two-voice-steps"
             },
             {
               name: "Honors",
-              href: "#team"
+              href: "/#team"
             },
             {
               name: "Insights",
-              href: "#writing"
+              href: "/#writing"
             },
             {
               name: "Publications",
-              href: "#publications"
+              href: "/#publications"
             },
             {
               name: "Contact",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             }
           ]}
           primaryButton={{
             text: "Get in Touch",
-            href: "#contact-form-portrait"
+            href: "/#contact-form-portrait"
           }}
           contact={[
             {
@@ -83,31 +119,35 @@ export default function Layout() {
           pages={[
             {
               label: "Overview",
-              href: "#hero"
+              href: "/#hero"
             },
             {
               label: "Focus Areas",
-              href: "#services"
+              href: "/#services"
             },
             {
               label: "Projects",
-              href: "#projects"
+              href: "/#projects"
+            },
+            {
+              label: "AI Projects",
+              href: "/ai"
             },
             {
               label: "Honors",
-              href: "#team"
+              href: "/#team"
             },
             {
               label: "Insights",
-              href: "#writing"
+              href: "/#writing"
             },
             {
               label: "Publications",
-              href: "#publications"
+              href: "/#publications"
             },
             {
               label: "Experience",
-              href: "#process-two-voice-steps"
+              href: "/#process-two-voice-steps"
             }
           ]}
           socialsTitle="Connect"
@@ -134,11 +174,11 @@ export default function Layout() {
             }
           ]}
           buttonText="Get in touch"
-          buttonHref="#contact-form-portrait"
+          buttonHref="/#contact-form-portrait"
           legal={[
             {
               label: "Dallas-Fort Worth, TX",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             }
           ]}
         />

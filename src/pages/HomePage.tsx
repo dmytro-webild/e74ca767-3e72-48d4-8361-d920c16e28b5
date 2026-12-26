@@ -1,7 +1,6 @@
 import ScreenWellHero from "@/components/sections/hero/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import ProjectsCinematicTunnel from "@/components/sections/projects/ProjectsCinematicTunnel";
-import GithubProjectsIndex from "@/components/sections/projects/GithubProjectsIndex";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import TeamChamferTiles from "@/components/sections/team/TeamChamferTiles";
 import PostsEditorialGrid from "@/components/sections/posts/PostsEditorialGrid";
@@ -96,10 +95,6 @@ export default function HomePage() {
 
       <div id="projects" data-webild-section="ProjectsCinematicTunnel" data-webild-section-id="ProjectsCinematicTunnel-1" data-section="projects" data-scene className="relative z-20">
         <ProjectsCinematicTunnel />
-      </div>
-
-      <div id="github-projects" data-webild-section="GithubProjectsIndex" data-webild-section-id="GithubProjectsIndex-1" data-section="github-projects" className="relative z-20">
-        <GithubProjectsIndex />
       </div>
 
       <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">
