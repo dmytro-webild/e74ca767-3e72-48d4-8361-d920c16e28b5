@@ -284,7 +284,8 @@ export default function HomePage() {
               id: "sentinel-tpd-reproducible-runtime-evaluation-mcp",
               label: "Research paper",
               title: "SENTINEL-TPD: Reproducible Runtime Evaluation of Tool Poisoning, Tool Shadowing, and Metadata Mutation in MCP",
-              authors: "Rajeshkumar Sampathrajan"
+              authors: "Rajeshkumar Sampathrajan",
+              summary: "SENTINEL-TPD evaluates a runtime metadata gate for Model Context Protocol (MCP) tools, examining tool poisoning, tool shadowing, and changes to tool definitions through reproducible tests and lifecycle traces. In the pinned source-template evaluation, the gate prevented local enqueue for 17 of 27 attack-labeled cases while retaining all 20 benign enqueues. In 70 authored challenges, the corresponding counts were 4 of 26 and 37 of 44. All three source shadowing templates were missed. These results characterize the evaluated metadata gate; they do not establish semantic attack prevention or safe server behavior. Model selection, hidden server behavior, and process isolation require additional mechanisms and experiments."
             }
           ]}
           items={[

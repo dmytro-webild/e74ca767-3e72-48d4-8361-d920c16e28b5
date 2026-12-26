@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useLenis } from "lenis/react";
+import { ArrowUpRight, BookOpen, FileText, X } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
@@ -8,6 +10,9 @@ import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+const FOCUSABLE_SELECTOR =
+  'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export type PublicationItem = {
   id: string;
@@ -22,6 +27,7 @@ export type StandalonePaper = {
   label: string;
   title: string;
   authors?: string;
+  summary?: string;
 };
 
 type PublicationsListProps = {
@@ -49,7 +55,79 @@ const PublicationsList = ({
 }: PublicationsListProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+  const lenis = useLenis();
   const [selectedYear, setSelectedYear] = useState<string>("All");
+  const [activePaper, setActivePaper] = useState<StandalonePaper | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const dialogTitleId = useId();
+  const dialogSummaryId = useId();
+
+  const closePanel = useCallback(() => {
+    setActivePaper(null);
+  }, []);
+
+  const openPanel = useCallback((paper: StandalonePaper, triggerEl: HTMLElement) => {
+    triggerRef.current = triggerEl;
+    setActivePaper(paper);
+  }, []);
+
+  useEffect(() => {
+    if (!activePaper) return;
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    lenis?.stop();
+
+    const triggerEl = triggerRef.current;
+    const frame = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus({ preventScroll: true });
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePanel();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((el) => !el.closest("[inert]") && el.getClientRects().length > 0);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const current = document.activeElement as HTMLElement | null;
+      if (!current || !panel.contains(current)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && current === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && current === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", onKeyDown);
+      root.style.overflow = prevOverflow;
+      lenis?.start();
+      if (triggerEl?.isConnected) {
+        triggerEl.focus({ preventScroll: true });
+      }
+      triggerRef.current = null;
+    };
+  }, [activePaper, closePanel, lenis]);
 
   const yearOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -117,21 +195,56 @@ const PublicationsList = ({
                 colorClassName="bg-current"
                 delay={idx * 0.06}
                 className="rounded-[var(--radius-card)]"
-                contentClassName="kit-card relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)]"
+                contentClassName={
+                  paper.summary
+                    ? "rounded-[var(--radius-card)]"
+                    : "kit-card relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)]"
+                }
               >
-                <article className="flex flex-col items-start gap-3">
-                  <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
-                    {paper.label}
-                  </span>
-                  <h3 className="text-balance font-sans text-[clamp(1.15rem,1.55vw,1.4rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground [font-stretch:normal]">
-                    {paper.title}
-                  </h3>
-                  {paper.authors && (
-                    <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/75 [overflow-wrap:anywhere]">
-                      {paper.authors}
-                    </p>
-                  )}
-                </article>
+                {paper.summary ? (
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={(e) => openPanel(paper, e.currentTarget)}
+                    className="kit-card group relative flex w-full cursor-pointer flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)] text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-accent/70 hover:bg-card/90 hover:shadow-[0_12px_36px_-10px_color-mix(in_srgb,var(--deep)_85%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
+                        {paper.label}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-foreground/70 transition-colors duration-200 group-hover:text-accent">
+                        <FileText className="size-3.5" aria-hidden="true" />
+                        <span>Read summary</span>
+                        <ArrowUpRight
+                          className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                    <h3 className="text-balance font-sans text-[clamp(1.15rem,1.55vw,1.4rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground transition-colors duration-200 [font-stretch:normal] group-hover:text-accent">
+                      {paper.title}
+                    </h3>
+                    {paper.authors && (
+                      <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/75 [overflow-wrap:anywhere]">
+                        {paper.authors}
+                      </p>
+                    )}
+                  </button>
+                ) : (
+                  <article className="flex flex-col items-start gap-3">
+                    <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
+                      {paper.label}
+                    </span>
+                    <h3 className="text-balance font-sans text-[clamp(1.15rem,1.55vw,1.4rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground [font-stretch:normal]">
+                      {paper.title}
+                    </h3>
+                    {paper.authors && (
+                      <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/75 [overflow-wrap:anywhere]">
+                        {paper.authors}
+                      </p>
+                    )}
+                  </article>
+                )}
               </ColorBlockReveal>
             ))}
           </div>
@@ -260,6 +373,88 @@ const PublicationsList = ({
           </ColorBlockReveal>
         )}
       </div>
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activePaper && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0.12 : 0.25 }}
+                onClick={closePanel}
+                className="fixed inset-0 z-[110] flex items-center justify-center bg-deep/80 p-4 backdrop-blur-md sm:p-6"
+              >
+                <motion.div
+                  ref={panelRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby={dialogTitleId}
+                  aria-describedby={dialogSummaryId}
+                  data-lenis-prevent
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
+                  transition={{ duration: reduce ? 0.12 : 0.35, ease: kit.ease }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex max-h-[min(88svh,44rem)] w-full max-w-[44rem] flex-col overflow-hidden rounded-[var(--radius-card)] border border-accent/35 bg-card text-foreground shadow-[0_28px_80px_-20px_color-mix(in_srgb,var(--deep)_95%,transparent)]"
+                >
+                  <div className="flex items-start justify-between gap-4 border-b border-border/80 px-[clamp(1.25rem,3vw,2rem)] pb-4 pt-[clamp(1.25rem,3vw,2rem)]">
+                    <div className="flex min-w-0 flex-col items-start gap-2.5">
+                      <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
+                        {activePaper.label}
+                      </span>
+                      <h2
+                        id={dialogTitleId}
+                        className="text-balance font-sans text-[clamp(1.15rem,1.6vw,1.45rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground [font-stretch:normal]"
+                      >
+                        {activePaper.title}
+                      </h2>
+                      {activePaper.authors && (
+                        <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/80 [overflow-wrap:anywhere]">
+                          {activePaper.authors}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      ref={closeButtonRef}
+                      type="button"
+                      onClick={closePanel}
+                      aria-label="Close summary panel"
+                      className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-background/40 text-foreground/80 transition-colors duration-200 hover:border-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <X className="size-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto px-[clamp(1.25rem,3vw,2rem)] py-[clamp(1.25rem,3vw,1.75rem)]">
+                    <p className="mb-3 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-accent">
+                      Summary
+                    </p>
+                    <p
+                      id={dialogSummaryId}
+                      className="text-pretty text-[length:var(--text-body)] leading-[1.68] text-foreground/90"
+                    >
+                      {activePaper.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-end border-t border-border/80 px-[clamp(1.25rem,3vw,2rem)] py-4">
+                    <button
+                      type="button"
+                      onClick={closePanel}
+                      className="btn-secondary !min-h-[2.625rem]"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </section>
   );
 };
