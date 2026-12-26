@@ -4,6 +4,7 @@ import ProjectsCinematicTunnel from "@/components/sections/projects/ProjectsCine
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import TeamChamferTiles from "@/components/sections/team/TeamChamferTiles";
 import PostsEditorialGrid from "@/components/sections/posts/PostsEditorialGrid";
+import PublicationsList from "@/components/sections/publications/PublicationsList";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
@@ -266,6 +267,114 @@ export default function HomePage() {
               imageAlt: "3D futuristic background with flowing cyber particles",
               href: "https://www.linkedin.com/in/rajeshsampathrajan",
               linkLabel: "View LinkedIn Profile"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="publications" data-webild-section="PublicationsList" data-webild-section-id="PublicationsList-1" data-section="publications">
+        <PublicationsList
+          heavyTitle="Research"
+          serifTitle="Publications"
+          description="Peer-reviewed conference papers and journal articles across IoT systems, cloud computing, machine learning, and healthcare analytics."
+          scholarLabel="View Google Scholar Profile"
+          scholarHref="https://scholar.google.com/citations?user=79z3TRAAAAAJ&hl=en"
+          items={[
+            {
+              id: "fault-detection-building-infrastructure-iot-bayesian-network",
+              title: "Fault Detection in Building Infrastructure Using IoT Sensors and Bayesian Network",
+              year: "2024"
+            },
+            {
+              id: "iot-controlled-device-emg-signals-real-time",
+              title: "IoT Controlled Device to Manage the EMG Signals of the Patient and Alert in Real Time",
+              authors: "G Arunsankar, B Gopi, R Sampathrajan, S Sasikala, A Vanathi, ...",
+              venue: "2023 Second International Conference On Smart Technologies For Smart Nation …",
+              year: "2023"
+            },
+            {
+              id: "cloud-migration-meets-targeted-deadlines",
+              title: "Cloud migration meets targeted deadlines",
+              authors: "CS Ranganathan, R Sampathrajan",
+              venue: "2023 4th International Conference on Electronics and Sustainable …",
+              year: "2023"
+            },
+            {
+              id: "iot-driven-defect-detection-plastic-recycling-cnn",
+              title: "IoT-driven defect detection system for plastic recycling plants based on convolutional neural networks",
+              authors: "P Madhiraju, R Sampathrajan, M Pattnaik, P Rajalakshmi, K Dhivya, ...",
+              venue: "2024 2nd International Conference on Self Sustainable Artificial …",
+              year: "2024"
+            },
+            {
+              id: "chaotic-ant-colony-algorithm-multimedia-network",
+              title: "Chaotic ant colony algorithm to control congestion and enhance opportunistic routing in multimedia network",
+              authors: "CS Ranganathan, R Sampathrajan",
+              venue: "Bulletin of Electrical Engineering and Informatics 13 (5), 3636-3643",
+              year: "2024"
+            },
+            {
+              id: "wicked-node-detection-wireless-ad-hoc-network",
+              title: "Wicked node detection in wireless ad-hoc network by applying supervised learning",
+              authors: "CS Ranganathan, R Sampathrajan",
+              venue: "International Journal of Electrical and Computer Engineering 14 (4), 4120-4127",
+              year: "2024"
+            },
+            {
+              id: "personalized-care-multiple-sclerosis-iot-deep-learning",
+              title: "Personalized Care for Multiple Sclerosis with IoT Wearables and Deep Learning",
+              authors: "D Vetriselvi, R Sampathrajan, A Deepa, V Sujatha, PP Deepa, S Murugan",
+              venue: "2024 Asian Conference on Intelligent Technologies (ACOIT), 1-6",
+              year: "2024"
+            },
+            {
+              id: "smart-gloves-hand-injury-prevention-one-class-svm",
+              title: "Smart Gloves for Hand Injury Prevention in Manufacturing Plants Using IoT Sensors and One-Class SVM Integration",
+              authors: "MDA Hasan, G Gurulakshmanan, R Sampathrajan, B Tidke, C Srinivasan, ...",
+              venue: "2024 International Conference on Smart Technologies for Sustainable …",
+              year: "2024"
+            },
+            {
+              id: "big-data-infrastructures-apache-storm",
+              title: "Big Data Infrastructures Using Apache Storm for Real-Time Data Processing",
+              authors: "CS Ranganathan, R Sampathrajan, PLKK Reddy, B Meenakshi, ...",
+              venue: "2025 International Conference on Intelligent Control, Computing and …",
+              year: "2025"
+            },
+            {
+              id: "cloud-based-predictive-modeling-energy-expenditure-random-forests",
+              title: "Cloud-based predictive modeling of energy expenditure from wearable data using random forests",
+              authors: "M Vadivel, R Sampathrajan, B Madhavan, G Suresh, EN Ganesh, ...",
+              venue: "2024 first international conference on innovations in communications …",
+              year: "2024"
+            },
+            {
+              id: "iot-driven-posture-correction-chronic-back-pain",
+              title: "IoT-Driven Posture Correction for Chronic Back Pain Mitigation Using Bayesian Networks",
+              authors: "R Sampathrajan, AJ Mohammed, D Babu",
+              venue: "2025 11th International Conference on Communication and Signal Processing …",
+              year: "2025"
+            },
+            {
+              id: "cloud-powered-ai-virtual-health-assistants",
+              title: "Cloud-powered AI virtual health assistants for effective patient query management and health information access",
+              authors: "R Sampathrajan, MS Tsige, R Thimmarayan, D Karunkuzhali",
+              venue: "2025 11th International Conference on Communication and Signal Processing …",
+              year: "2025"
+            },
+            {
+              id: "enhanced-temperature-management-pharmaceutical-xgboost",
+              title: "Enhanced Temperature Management in Pharmaceutical Manufacturing with IoT and Extreme Gradient Boosting",
+              authors: "R Sampathrajan, S Gowriswari, N Jeevitha, M Muthulekshmi, K Ramesh",
+              venue: "2025 11th International Conference on Communication and Signal Processing …",
+              year: "2025"
+            },
+            {
+              id: "predictive-modeling-chronic-pain-flares-rnn",
+              title: "Predictive Modeling of Chronic Pain Flares with Cloud-Enabled Wearable Sensors and Recurrent Neural Networks",
+              authors: "M Vadivel, S Kabaleeswaran, R Sampathrajan, P Sivalakshmi, ...",
+              venue: "2024 International Conference on Smart Technologies for Sustainable …",
+              year: "2024"
             }
           ]}
         />

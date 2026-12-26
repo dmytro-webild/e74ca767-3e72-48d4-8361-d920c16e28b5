@@ -36,6 +36,10 @@ export default function Layout() {
               href: "#writing"
             },
             {
+              name: "Publications",
+              href: "#publications"
+            },
+            {
               name: "Contact",
               href: "#contact-form-portrait"
             }
@@ -52,6 +56,10 @@ export default function Layout() {
             {
               label: "GitHub / rajesamp",
               href: "https://github.com/rajesamp"
+            },
+            {
+              label: "Google Scholar",
+              href: "https://scholar.google.com/citations?user=79z3TRAAAAAJ&hl=en"
             },
             {
               label: "Sessionize Profile",
@@ -94,6 +102,10 @@ export default function Layout() {
               href: "#writing"
             },
             {
+              label: "Publications",
+              href: "#publications"
+            },
+            {
               label: "Experience",
               href: "#process-two-voice-steps"
             }
@@ -107,6 +119,10 @@ export default function Layout() {
             {
               label: "GitHub",
               href: "https://github.com/rajesamp"
+            },
+            {
+              label: "Google Scholar",
+              href: "https://scholar.google.com/citations?user=79z3TRAAAAAJ&hl=en"
             },
             {
               label: "Sessionize",
