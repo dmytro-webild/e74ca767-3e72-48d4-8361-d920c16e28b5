@@ -2,9 +2,6 @@ import { Outlet } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 
-const PROFILE_IMAGE_SRC =
-  "https://storage.googleapis.com/webild/users/user_3Nu6Gg4Q5yRJJTzTx4Yhe6SJ20v/uploaded-1798263423677-z77puvbq.jpg";
-
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="grain">
@@ -31,6 +28,10 @@ export default function Layout() {
             {
               name: "Honors",
               href: "#team"
+            },
+            {
+              name: "Insights",
+              href: "#writing"
             },
             {
               name: "Contact",
@@ -66,10 +67,8 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
-          titleHeavy="CLOUD ARCHITECTURE"
-          titleSerif="BUILT FOR PRODUCTION."
-          imageSrc={PROFILE_IMAGE_SRC}
-          imageAlt="Rajeshkumar Sampathrajan"
+          titleHeavy="Rajeshkumar Sampathrajan"
+          titleSerif="Cloud Architecture & AI Security"
           pagesTitle="Navigation"
           pages={[
             {
@@ -85,12 +84,16 @@ export default function Layout() {
               href: "#projects"
             },
             {
-              label: "Experience",
-              href: "#process-two-voice-steps"
-            },
-            {
               label: "Honors",
               href: "#team"
+            },
+            {
+              label: "Insights",
+              href: "#writing"
+            },
+            {
+              label: "Experience",
+              href: "#process-two-voice-steps"
             }
           ]}
           socialsTitle="Connect"
@@ -114,10 +117,6 @@ export default function Layout() {
             {
               label: "Dallas-Fort Worth, TX",
               href: "#contact-form-portrait"
-            },
-            {
-              label: "+1 9252002042",
-              href: "tel:+19252002042"
             }
           ]}
         />
