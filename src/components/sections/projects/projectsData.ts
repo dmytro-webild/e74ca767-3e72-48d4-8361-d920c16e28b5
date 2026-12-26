@@ -19,8 +19,8 @@ export type CinematicProject = {
   diagramSrc: string;
   diagramAlt: string;
   diagramLabel: string;
-  repoUrl: string;
-  repoLabel: string;
+  repoUrl?: string;
+  repoLabel?: string;
   signals: ProjectPreviewSignal[];
 };
 
@@ -109,8 +109,6 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
       "https://github.com/rajesamp/CRA2/raw/main/docs/shipping-agentic-ai/diagrams/06-cloud-run-custom-url.svg",
     diagramAlt: "Cloud Run custom URL and Identity-Aware Proxy architecture diagram from CRA2 repository",
     diagramLabel: "rajesamp · Cloud Run & IAP Topology",
-    repoUrl: "https://github.com/rajesamp/codex-app-server-k8s",
-    repoLabel: "View Project",
     signals: [
       { label: "Scale", value: "11 teams · 10K+ datasets", tone: "blue" },
       { label: "Impact", value: "Zero data loss · 67% copy gain", tone: "silver" },
