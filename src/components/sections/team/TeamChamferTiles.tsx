@@ -23,9 +23,9 @@ type TeamChamferTilesProps = {
 
 const defaultItems: Member[] = [
   { name: "Team member", role: "Role", imageSrc: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&w=800" },
-  { name: "Team member", role: "Role", imageSrc: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&w=800" },
-  { name: "Team member", role: "Role", imageSrc: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&w=800" },
-  { name: "Team member", role: "Role", imageSrc: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&w=800" },
+  { name: "Team member", role: "Role", imageSrc: "https://img.b2bpic.net/free-photo/side-view-business-man-outdoor_23-2148479550.jpg" },
+  { name: "Team member", role: "Role", imageSrc: "https://img.b2bpic.net/free-photo/attractive-businessman-with-crossed-arms_1139-348.jpg" },
+  { name: "Team member", role: "Role", imageSrc: "https://img.b2bpic.net/free-photo/man-monitoring-company-systems-using-notebook-while-standing-office_482257-124884.jpg" },
 ];
 
 const TeamChamferTiles = ({ heavyTitle = "Familiar", serifTitle = "Faces", description, items = defaultItems, ariaLabel, className }: TeamChamferTilesProps) => {

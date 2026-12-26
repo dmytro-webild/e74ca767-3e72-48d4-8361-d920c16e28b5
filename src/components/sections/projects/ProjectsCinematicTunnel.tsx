@@ -3,19 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Volume2, VolumeX, Gauge, Sparkles } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { canUseWebGL } from "@/components/kit/webgl";
 import { AUTHOR_AVATAR_SRC, CINEMATIC_PROJECTS, type CinematicProject } from "./projectsData";
-import { mountRacingTunnelScene, type RacingTunnelController } from "./racingTunnelScene";
+import { mountArchitectureTunnelScene, type ArchitectureTunnelController } from "./racingTunnelScene";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PHASE_LABELS: Record<1 | 2 | 3 | 4 | 5, { index: string; label: string }> = {
-  1: { index: "01", label: "The Approach" },
-  2: { index: "02", label: "Full Throttle" },
-  3: { index: "03", label: "The Flyby" },
+  1: { index: "01", label: "Architecture Overview" },
+  2: { index: "02", label: "Cloud Security" },
+  3: { index: "03", label: "Runtime Guardrails" },
   4: { index: "04", label: "Selected Projects" },
-  5: { index: "05", label: "The Horizon" },
+  5: { index: "05", label: "Production Scale" },
 };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -23,79 +23,6 @@ const smoothstep = (a: number, b: number, x: number) => {
   const t = clamp01((x - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-
-type EngineAudio = {
-  setState: (throttle: number, enabled: boolean) => void;
-  dispose: () => void;
-};
-
-function createEngineAudio(): EngineAudio | null {
-  if (typeof window === "undefined") return null;
-  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AudioCtx) return null;
-
-  let ctx: AudioContext | null = null;
-  let oscMain: OscillatorNode | null = null;
-  let oscHarm: OscillatorNode | null = null;
-  let gain: GainNode | null = null;
-  let filter: BiquadFilterNode | null = null;
-
-  const ensure = () => {
-    if (ctx) return;
-    ctx = new AudioCtx();
-    oscMain = ctx.createOscillator();
-    oscHarm = ctx.createOscillator();
-    filter = ctx.createBiquadFilter();
-    gain = ctx.createGain();
-
-    oscMain.type = "sawtooth";
-    oscMain.frequency.value = 68;
-    oscHarm.type = "triangle";
-    oscHarm.frequency.value = 136;
-
-    filter.type = "lowpass";
-    filter.frequency.value = 260;
-    filter.Q.value = 4.5;
-
-    gain.gain.value = 0;
-
-    oscMain.connect(filter);
-    oscHarm.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    oscMain.start();
-    oscHarm.start();
-  };
-
-  return {
-    setState: (throttle, enabled) => {
-      if (!enabled) {
-        if (ctx && gain) {
-          gain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
-        }
-        return;
-      }
-      ensure();
-      if (!ctx || !oscMain || !oscHarm || !filter || !gain) return;
-      if (ctx.state === "suspended") {
-        void ctx.resume();
-      }
-      const now = ctx.currentTime;
-      const baseFreq = 62 + throttle * 165;
-      oscMain.frequency.setTargetAtTime(baseFreq, now, 0.06);
-      oscHarm.frequency.setTargetAtTime(baseFreq * 2.02, now, 0.06);
-      filter.frequency.setTargetAtTime(220 + throttle * 1150, now, 0.06);
-      gain.gain.setTargetAtTime(0.032 + throttle * 0.048, now, 0.09);
-    },
-    dispose: () => {
-      if (ctx) {
-        void ctx.close();
-        ctx = null;
-      }
-    },
-  };
-}
 
 function ProjectGlassCard({
   project,
@@ -142,9 +69,8 @@ function ProjectGlassCard({
           : "perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))",
         boxShadow: `0 24px 80px -20px rgba(0, 0, 0, 0.85), 0 0 ${Math.round(18 + energy * 42)}px -6px rgba(30, 155, 255, ${(0.18 + energy * 0.42).toFixed(2)})`,
       }}
-      className="group relative overflow-hidden rounded-[var(--radius-card)] border border-sky-400/25 bg-[#060d1a]/75 text-white backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-sky-300/60"
+      className="group relative overflow-hidden rounded-[var(--radius-card)] border border-sky-400/25 bg-[#060d1a]/82 text-white backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-sky-300/60"
     >
-      {/* Dynamic specular glow reacting to passing car & cursor */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
@@ -160,7 +86,6 @@ function ProjectGlassCard({
       />
 
       <div className="relative z-10 p-5 sm:p-6">
-        {/* Top bar: Project number + real author badge */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-xs font-medium tracking-[0.22em] text-sky-300">
@@ -183,12 +108,10 @@ function ProjectGlassCard({
           </div>
         </div>
 
-        {/* Large cinematic title */}
         <h3 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.6vw,2.35rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-white">
           {project.title}
         </h3>
 
-        {/* Real diagram preview directly from Rajeshkumar's GitHub repository */}
         <div className="relative mt-4 overflow-hidden rounded-[var(--radius-image)] border border-sky-400/20 bg-[#091224]">
           <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-3 py-1.5 text-[10px] font-mono text-slate-300">
             <span className="truncate">{project.diagramLabel}</span>
@@ -197,7 +120,7 @@ function ProjectGlassCard({
               SOURCE
             </span>
           </div>
-          <div className="relative aspect-[16/8.2] w-full overflow-hidden bg-slate-950 p-2.5">
+          <div className="relative aspect-[16/8] w-full overflow-hidden bg-slate-950 p-2.5">
             <img
               src={project.diagramSrc}
               alt={project.diagramAlt}
@@ -205,7 +128,6 @@ function ProjectGlassCard({
               decoding="async"
               className="size-full object-contain brightness-[1.06] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-            {/* Animated scanner sweep */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-24 -skew-x-12 bg-gradient-to-r from-transparent via-sky-300/15 to-transparent"
@@ -235,12 +157,10 @@ function ProjectGlassCard({
           </div>
         </div>
 
-        {/* Authentic description */}
-        <p className="mt-4 text-[length:var(--text-small)] leading-[1.55] text-slate-200/90">
+        <p className="mt-4 text-[length:var(--text-small)] leading-[1.55] text-slate-200/92">
           {project.description}
         </p>
 
-        {/* Tech badges */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tech.map((badge) => (
             <span
@@ -252,7 +172,6 @@ function ProjectGlassCard({
           ))}
         </div>
 
-        {/* Action row */}
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
           <a
             href={project.repoUrl}
@@ -264,7 +183,7 @@ function ProjectGlassCard({
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
-            GitHub · Public
+            GitHub · rajesamp
           </span>
         </div>
       </div>
@@ -276,28 +195,16 @@ export default function ProjectsCinematicTunnel() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
-  const controllerRef = useRef<RacingTunnelController | null>(null);
+  const controllerRef = useRef<ArchitectureTunnelController | null>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const progressTargetRef = useRef(0);
   const progressSmoothRef = useRef(0);
   const lastProgressRef = useRef(0);
-  const audioRef = useRef<EngineAudio | null>(null);
-  const soundOnRef = useRef(false);
 
   const [useFallback, setUseFallback] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
   const [progressUi, setProgressUi] = useState(0);
-  const [speedUi, setSpeedUi] = useState(68);
   const [phaseUi, setPhaseUi] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [gateGlows, setGateGlows] = useState<number[]>(() => CINEMATIC_PROJECTS.map(() => 0));
-  const [carReady, setCarReady] = useState(false);
-
-  useEffect(() => {
-    soundOnRef.current = soundOn;
-    if (!soundOn && audioRef.current) {
-      audioRef.current.setState(0, false);
-    }
-  }, [soundOn]);
 
   useEffect(() => {
     const prefersReduced =
@@ -313,15 +220,12 @@ export default function ProjectsCinematicTunnel() {
     const canvasHost = canvasHostRef.current;
     if (!section || !pin || !canvasHost) return;
 
-    const controller = mountRacingTunnelScene(canvasHost, (loaded) => {
-      setCarReady(loaded);
-    });
+    const controller = mountArchitectureTunnelScene(canvasHost);
     if (!controller) {
       setUseFallback(true);
       return;
     }
     controllerRef.current = controller;
-    audioRef.current = createEngineAudio();
 
     const ctx = gsap.context(() => {
       scrollTriggerRef.current = ScrollTrigger.create({
@@ -357,13 +261,11 @@ export default function ProjectsCinematicTunnel() {
       lastProgressRef.current = smooth;
 
       const frame = controller.update(smooth, vel, dt, elapsed);
-      audioRef.current?.setState(frame.throttle, soundOnRef.current);
 
       uiTimer += dt;
       if (uiTimer >= 0.045) {
         uiTimer = 0;
         setProgressUi(smooth);
-        setSpeedUi(frame.speed);
         setPhaseUi(frame.phase);
         setGateGlows([...frame.gateGlow]);
       }
@@ -377,8 +279,6 @@ export default function ProjectsCinematicTunnel() {
       scrollTriggerRef.current = null;
       controller.dispose();
       controllerRef.current = null;
-      audioRef.current?.dispose();
-      audioRef.current = null;
     };
   }, []);
 
@@ -389,7 +289,6 @@ export default function ProjectsCinematicTunnel() {
     window.scrollTo({ top: scrollY, behavior: "smooth" });
   };
 
-  // Lightweight fallback for reduced motion / no-WebGL devices
   if (useFallback) {
     return (
       <section
@@ -424,7 +323,7 @@ export default function ProjectsCinematicTunnel() {
               />
               <div className="text-xs leading-tight">
                 <p className="font-semibold text-white">Rajeshkumar Sampathrajan</p>
-                <p className="text-slate-300">Source: GitHub · rajesamp</p>
+                <p className="text-slate-300">GitHub · rajesamp</p>
               </div>
             </div>
           </div>
@@ -444,12 +343,12 @@ export default function ProjectsCinematicTunnel() {
     );
   }
 
-  const approachOpacity = (1 - smoothstep(0.11, 0.22, progressUi)) * smoothstep(0.0, 0.04, progressUi + 0.04);
-  const throttleOpacity = smoothstep(0.20, 0.26, progressUi) * (1 - smoothstep(0.35, 0.42, progressUi));
+  const introOpacity = (1 - smoothstep(0.11, 0.22, progressUi)) * smoothstep(0.0, 0.04, progressUi + 0.04);
+  const expertiseOpacity = smoothstep(0.20, 0.26, progressUi) * (1 - smoothstep(0.35, 0.42, progressUi));
   const finishOpacity = smoothstep(0.90, 0.96, progressUi);
-  const speedBlurStrength =
-    smoothstep(0.18, 0.36, progressUi) * (1 - smoothstep(0.42, 0.50, progressUi)) * 0.72 +
-    smoothstep(0.89, 0.99, progressUi) * 0.55;
+  const vignetteStrength =
+    smoothstep(0.18, 0.36, progressUi) * (1 - smoothstep(0.42, 0.50, progressUi)) * 0.65 +
+    smoothstep(0.89, 0.99, progressUi) * 0.5;
   const phaseMeta = PHASE_LABELS[phaseUi];
 
   return (
@@ -457,86 +356,82 @@ export default function ProjectsCinematicTunnel() {
       ref={sectionRef}
       id="projects"
       data-section="projects"
-      aria-label="Cinematic Projects Showcase"
+      aria-label="Projects Showcase"
       className="relative bg-[#03060d] text-white"
     >
       <div
         ref={pinRef}
         className="relative h-svh w-full overflow-hidden bg-[#03060d]"
       >
-        {/* Real-time 3D WebGL Canvas */}
         <div
           ref={canvasHostRef}
           className="absolute inset-0 size-full"
           aria-hidden="true"
         />
 
-        {/* Subtle entry veil smoothing previous light/dark section into the dark racing tunnel */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#03060d] via-[#03060d]/60 to-transparent"
         />
 
-        {/* Dynamic optical speed vignette / motion blur during Full Throttle & Exit */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            opacity: speedBlurStrength,
+            opacity: vignetteStrength,
             background:
               "radial-gradient(ellipse 68% 60% at 50% 50%, transparent 45%, rgba(6, 18, 38, 0.55) 78%, rgba(2, 8, 20, 0.92) 100%)",
           }}
         />
 
-        {/* Subtle exit blue twin-trail bloom dissolving into next portfolio section */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-44 transition-opacity duration-300"
           style={{
             opacity: finishOpacity,
             background:
-              "radial-gradient(35% 90% at 44% 100%, rgba(94, 227, 255, 0.55), transparent 72%), radial-gradient(35% 90% at 56% 100%, rgba(30, 155, 255, 0.55), transparent 72%), linear-gradient(to top, rgba(3, 6, 13, 0.95), transparent)",
+              "radial-gradient(35% 90% at 44% 100%, rgba(94, 227, 255, 0.5), transparent 72%), radial-gradient(35% 90% at 56% 100%, rgba(30, 155, 255, 0.5), transparent 72%), linear-gradient(to top, rgba(3, 6, 13, 0.95), transparent)",
           }}
         />
 
-        {/* Scene 1 — Approach Title Overlay */}
+        {/* Scene 1 — Overview */}
         <div
-          aria-hidden={approachOpacity < 0.05}
+          aria-hidden={introOpacity < 0.05}
           style={{
-            opacity: approachOpacity,
-            transform: `translate3d(0, ${Math.round((1 - approachOpacity) * -18)}px, 0)`,
+            opacity: introOpacity,
+            transform: `translate3d(0, ${Math.round((1 - introOpacity) * -18)}px, 0)`,
           }}
           className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex flex-col items-center px-6 text-center"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.34em] text-sky-300">
-            01 — The Approach
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-sky-300">
+            01 — Cloud &amp; AI Architecture
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(2.4rem,6vw,5.6rem)] font-semibold uppercase leading-[0.94] tracking-[-0.03em] text-white drop-shadow-[0_0_40px_rgba(30,155,255,0.4)]">
             Projects
           </h2>
-          <p className="mt-3 max-w-md font-serif text-[clamp(1rem,1.6vw,1.3rem)] italic text-slate-200/85">
-            Scroll to engage the tunnel and enter the architecture.
+          <p className="mt-3 max-w-xl font-serif text-[clamp(1rem,1.6vw,1.3rem)] italic text-slate-200/90">
+            I bring 18+ years of experience building enterprise cloud platforms, data modernizations, and fail-closed AI security architectures.
           </p>
         </div>
 
-        {/* Scene 2 — Full Throttle kinetic callout */}
+        {/* Scene 2 — Core Expertise */}
         <div
-          aria-hidden={throttleOpacity < 0.05}
+          aria-hidden={expertiseOpacity < 0.05}
           style={{
-            opacity: throttleOpacity,
-            transform: `scale(${(0.96 + throttleOpacity * 0.08).toFixed(3)})`,
+            opacity: expertiseOpacity,
+            transform: `scale(${(0.96 + expertiseOpacity * 0.06).toFixed(3)})`,
           }}
           className="pointer-events-none absolute inset-x-0 bottom-[16%] z-10 flex flex-col items-center px-6 text-center"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.36em] text-sky-300">
-            02 — Full Throttle
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-sky-300">
+            02 — Core Expertise
           </p>
-          <p className="mt-2 font-[family-name:var(--font-heading)] text-[clamp(1.2rem,3vw,2.6rem)] font-semibold uppercase tracking-[0.06em] text-white/95">
-            Cloud &middot; Agentic AI &middot; Guardrails
+          <p className="mt-2 max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(1.1rem,2.6vw,2.2rem)] font-semibold uppercase tracking-[0.04em] text-white/95">
+            GCP Landing Zones &middot; BigQuery &middot; Agentic AI Security
           </p>
         </div>
 
-        {/* Scene 4 — Massive Floating Interactive Glass Project Panels */}
+        {/* Scene 4 — Project Panels */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
           {CINEMATIC_PROJECTS.map((project, idx) => {
             const [enter, focusStart, focusEnd, exit] = project.window;
@@ -560,7 +455,7 @@ export default function ProjectsCinematicTunnel() {
                   transform: `perspective(1400px) translate3d(${slideX.toFixed(2)}%, ${((1 - weight) * 18).toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
                   pointerEvents: isInteractive ? "auto" : "none",
                 }}
-                className={`absolute top-1/2 w-[min(92vw,31rem)] -translate-y-1/2 px-3 sm:px-0 ${
+                className={`absolute top-1/2 w-[min(92vw,32rem)] -translate-y-1/2 px-3 sm:px-0 ${
                   project.side === "left"
                     ? "left-1/2 -translate-x-1/2 lg:left-[5vw] lg:translate-x-0"
                     : "left-1/2 -translate-x-1/2 lg:left-auto lg:right-[5vw] lg:translate-x-0"
@@ -576,21 +471,21 @@ export default function ProjectsCinematicTunnel() {
           })}
         </div>
 
-        {/* Scene 5 — Horizon Finish Message */}
+        {/* Scene 5 — Production Scale */}
         <div
           aria-hidden={finishOpacity < 0.05}
           style={{ opacity: finishOpacity }}
           className="pointer-events-none absolute inset-x-0 top-[20%] z-10 flex flex-col items-center px-6 text-center"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.34em] text-sky-300">
-            05 — The Finish
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-sky-300">
+            05 — Production Scale
           </p>
-          <p className="mt-2 font-[family-name:var(--font-heading)] text-[clamp(1.6rem,3.6vw,3.1rem)] font-semibold uppercase tracking-[-0.02em] text-white">
-            Engineered to Ship Safely
+          <p className="mt-2 max-w-2xl font-[family-name:var(--font-heading)] text-[clamp(1.4rem,3vw,2.6rem)] font-semibold uppercase tracking-[-0.02em] text-white">
+            Delivered for Fortune 500 Financial Services &amp; Technology Teams
           </p>
         </div>
 
-        {/* Minimal Telemetry & Phase HUD */}
+        {/* Phase Indicator */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 pt-20 sm:px-8 sm:pt-24">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[11px] font-semibold tracking-[0.22em] text-sky-300">
@@ -601,16 +496,15 @@ export default function ProjectsCinematicTunnel() {
               {phaseMeta.label}
             </span>
           </div>
-          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#040a16]/70 px-3 py-1.5 font-mono text-[11px] text-sky-200 backdrop-blur-md sm:flex">
-            <Gauge className="size-3.5 text-sky-300" aria-hidden="true" />
-            <span>{speedUi} KM/H</span>
-            {carReady && <Sparkles className="ml-1 size-3 text-sky-300/80" aria-hidden="true" />}
+          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#040a16]/75 px-3 py-1.5 font-mono text-[11px] text-sky-200 backdrop-blur-md sm:flex">
+            <ShieldCheck className="size-3.5 text-sky-300" aria-hidden="true" />
+            <span>18+ YRS &middot; GCP &amp; AI SECURITY</span>
           </div>
         </div>
 
-        {/* Bottom controls: Project Chapter Selector + Optional Muted-by-Default Engine Audio */}
+        {/* Bottom chapter jump pills */}
         <div className="absolute inset-x-0 bottom-5 z-30 flex items-end justify-between gap-4 px-5 sm:bottom-7 sm:px-8">
-          <nav aria-label="Project sequence chapters" className="flex items-center gap-1.5 sm:gap-2">
+          <nav aria-label="Project sequence chapters" className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {CINEMATIC_PROJECTS.map((project, idx) => {
               const target = (project.window[1] + project.window[2]) * 0.5;
               const isActive = progressUi >= project.window[0] && progressUi <= project.window[3];
@@ -639,23 +533,17 @@ export default function ProjectsCinematicTunnel() {
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setSoundOn((prev) => !prev)}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? "Mute engine sound" : "Enable engine sound"}
+          <a
+            href="https://github.com/rajesamp"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#040a16]/75 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-200 backdrop-blur-md transition-colors hover:border-sky-300/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           >
-            {soundOn ? (
-              <Volume2 className="size-3.5 text-sky-300" aria-hidden="true" />
-            ) : (
-              <VolumeX className="size-3.5 text-slate-400" aria-hidden="true" />
-            )}
-            <span className="hidden sm:inline">{soundOn ? "Sound On" : "Sound Off"}</span>
-          </button>
+            <span className="hidden sm:inline">GitHub / rajesamp</span>
+            <ArrowUpRight className="size-3.5 text-sky-300" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Continuous bottom scroll progress bar */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[2px] bg-white/10"
