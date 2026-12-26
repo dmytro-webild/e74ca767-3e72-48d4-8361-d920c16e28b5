@@ -90,7 +90,8 @@ export default function AiPage() {
                   Selected public repositories from{" "}
                   <span className="text-foreground">github.com/{GITHUB_OWNER_HANDLE}</span>{" "}
                   organized by theme — covering agent security and investigation, research and
-                  evaluation, and related tooling.
+                  evaluation, agent workflows and infrastructure, applied tools, and learning and
+                  visualization.
                 </p>
               </div>
 
@@ -139,10 +140,10 @@ export default function AiPage() {
                 Explore the full profile
               </h2>
               <p className="mt-2 text-pretty text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
-                This is a curated selection of public repositories rather than a complete list,
-                and entries do not imply live deployment, production readiness, or security
-                guarantees. Browse GitHub directly for additional repositories, source history,
-                and documentation.
+                This is a curated selection of public repositories rather than a complete or
+                automatically synced list, and entries do not imply sole authorship, live
+                deployment, benchmark results, or security guarantees. Browse GitHub directly
+                for additional repositories, source history, and documentation.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-3">

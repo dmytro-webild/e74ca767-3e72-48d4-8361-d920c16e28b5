@@ -79,12 +79,13 @@ const GithubProjectsIndex = ({
             />
           </div>
 
-          <div className="flex max-w-[28rem] flex-col items-start gap-3">
+          <div className="flex max-w-[30rem] flex-col items-start gap-3">
             <p className="text-pretty text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
               Curated public repositories from{" "}
               <span className="text-foreground/90">github.com/{GITHUB_OWNER_HANDLE}</span>{" "}
               grouped by theme. Descriptions state each repository&apos;s scope and limits;
-              listing here does not imply completeness, live deployment, or security guarantees.
+              listing here does not imply sole authorship, completeness, live deployment,
+              benchmark results, or security guarantees.
             </p>
             <a
               href={GITHUB_OWNER_URL}
@@ -262,10 +263,28 @@ const GithubProjectsIndex = ({
                             {project.description}
                           </p>
 
-                          <div className="mt-auto border-t border-border/60 pt-2.5">
-                            <span className="block truncate font-mono text-[length:var(--text-label)] tracking-[0.03em] text-muted-foreground">
+                          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border/60 pt-2.5">
+                            <span className="min-w-0 truncate font-mono text-[length:var(--text-label)] tracking-[0.03em] text-muted-foreground">
                               {displayPath}
                             </span>
+
+                            {project.externalLinks && project.externalLinks.length > 0 && (
+                              <div className="relative z-20 flex flex-wrap items-center gap-2">
+                                {project.externalLinks.map((link) => (
+                                  <a
+                                    key={`${project.id}-${link.href}`}
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/45 bg-accent/10 px-2 py-0.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.09em] text-accent transition-colors duration-200 hover:border-accent hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+                                  >
+                                    <span>{link.label}</span>
+                                    <ArrowUpRight className="size-3" aria-hidden="true" />
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                  </a>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </article>
                       </motion.li>
