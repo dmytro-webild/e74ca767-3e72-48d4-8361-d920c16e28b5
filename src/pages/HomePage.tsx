@@ -1,5 +1,6 @@
 import ScreenWellHero from "@/components/sections/hero/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
+import ProjectsCinematicTunnel from "@/components/sections/projects/ProjectsCinematicTunnel";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import TeamChamferTiles from "@/components/sections/team/TeamChamferTiles";
@@ -85,6 +86,10 @@ export default function HomePage() {
           caption="KCD Texas, 2024"
           linkText="View All"
         />
+      </div>
+
+      <div id="projects" data-webild-section="ProjectsCinematicTunnel" data-webild-section-id="ProjectsCinematicTunnel-1" data-section="projects" data-scene className="relative z-20">
+        <ProjectsCinematicTunnel />
       </div>
 
       <div id="gallery" data-webild-section="GallerySidewaysColourRun" data-webild-section-id="GallerySidewaysColourRun-1" data-section="gallery" data-scene data-gallery>
