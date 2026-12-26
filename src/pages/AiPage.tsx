@@ -70,14 +70,14 @@ export default function AiPage() {
                 <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                 <span>/ai</span>
                 <span aria-hidden="true" className="text-foreground/30">·</span>
-                <span>{repoCount} pinned repos</span>
+                <span>{repoCount} selected repos</span>
               </span>
             </div>
 
             <div className="flex flex-col gap-[clamp(1.5rem,3vw,2.25rem)] lg:flex-row lg:items-end lg:justify-between">
               <div className="flex max-w-[44rem] flex-col items-start gap-4">
                 <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.16em] text-accent">
-                  Selected Pinned Repositories · github.com/{GITHUB_OWNER_HANDLE}
+                  Selected Public Repositories · github.com/{GITHUB_OWNER_HANDLE}
                 </p>
                 <JetexTitle
                   as="h1"
@@ -87,10 +87,10 @@ export default function AiPage() {
                   className="text-[length:var(--text-h1)] leading-[0.92]"
                 />
                 <p className="max-w-[38rem] text-pretty text-[length:var(--text-body)] leading-[1.6] text-foreground/80">
-                  Selected pinned repositories from{" "}
+                  Selected public repositories from{" "}
                   <span className="text-foreground">github.com/{GITHUB_OWNER_HANDLE}</span>{" "}
-                  covering AI tooling, agent evaluation, release risk review, and security
-                  investigations.
+                  organized by theme — covering agent security and investigation, research and
+                  evaluation, and related tooling.
                 </p>
               </div>
 
@@ -139,9 +139,10 @@ export default function AiPage() {
                 Explore the full profile
               </h2>
               <p className="mt-2 text-pretty text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
-                These are selected pinned repositories rather than a complete list of projects.
-                Browse GitHub directly for additional repositories, source history, and
-                documentation.
+                This is a curated selection of public repositories rather than a complete list,
+                and entries do not imply live deployment, production readiness, or security
+                guarantees. Browse GitHub directly for additional repositories, source history,
+                and documentation.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-3">
