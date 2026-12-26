@@ -70,8 +70,8 @@ export default function HomePage() {
               serif: "AI",
               title: "SECURITY",
               description: "Fail-closed runtime guardrails, severity-tiered policies, and MCP tool-poisoning defense for autonomous agents.",
-              imageSrc: "photo://dark cybersecurity command screen showing neural network threat shield and encrypted code",
-              imageAlt: "Cybersecurity interface illustrating AI agent guardrails and threat detection",
+              imageSrc: "https://img.b2bpic.net/free-photo/hand-touching-digital-shield-cybersecurity-concept_23-2152004070.jpg",
+              imageAlt: "Hand touching digital shield cybersecurity concept",
               href: "https://github.com/rajesamp",
               linkText: "View GitHub"
             },
@@ -79,14 +79,14 @@ export default function HomePage() {
               serif: "CLOUD",
               title: "PLATFORMS",
               description: "Multi-tenant GCP foundations, hybrid networking, and high-throughput ingestion built for regulated enterprises.",
-              imageSrc: "photo://modern hyperscale cloud server racks with cool blue fiber optic lighting in data center",
-              imageAlt: "Enterprise cloud server racks and high-speed fiber optic infrastructure",
+              imageSrc: "https://img.b2bpic.net/free-photo/server-room-data-center_23-2151957115.jpg",
+              imageAlt: "Server room data center",
               href: "#projects",
               linkText: "View Projects"
             }
           ]}
-          coverImageSrc="photo://enterprise data center aisle with illuminated glass server racks and blue optical cables"
-          coverImageAlt="Enterprise cloud infrastructure aisle with illuminated server racks and optical cables"
+          coverImageSrc="https://img.b2bpic.net/free-photo/white-backroom-many-ways-empty-labyrinth-ai-generative_123827-24007.jpg"
+          coverImageAlt="White backroom many ways empty and labyrinth AI generative"
           caption="Cloud Architecture · Data Modernization · Security Engineering"
           linkText="Explore"
         />
@@ -106,44 +106,44 @@ export default function HomePage() {
           ]}
           items={[
             {
-              imageSrc: "photo://modern glass corporate financial headquarters interior atrium in daylight",
-              imageAlt: "Modern glass financial headquarters interior representing enterprise cloud leadership",
+              imageSrc: "https://img.b2bpic.net/free-photo/building_1127-3355.jpg",
+              imageAlt: "Building",
               caption: "2023–Present · Charles Schwab",
               orientation: "landscape"
             },
             {
-              imageSrc: "photo://security operations center monitors displaying real-time network telemetry",
-              imageAlt: "Security operations center screens displaying network telemetry and threat metrics",
+              imageSrc: "https://img.b2bpic.net/free-photo/mockup-pcs-data-center-control-hardware-energy-usage-using-node-tree-tech_482257-126735.jpg",
+              imageAlt: "Mockup PCs in data center control hardware energy usage using node tree tech",
               caption: "2021–2022 · Mphasis — SIEM Delivery",
               orientation: "portrait"
             },
             {
-              imageSrc: "photo://executive strategy boardroom with minimalist glass walls and city view",
-              imageAlt: "Minimalist glass strategy boardroom overlooking a financial city skyline",
+              imageSrc: "https://img.b2bpic.net/free-photo/row-empty-chairs-office_23-2147899557.jpg",
+              imageAlt: "Row of empty chairs in office",
               caption: "2022–2023 · McKinsey & Company",
               orientation: "landscape"
             },
             {
-              imageSrc: "photo://minimalist software engineering workstation displaying code and terminal logs",
-              imageAlt: "Engineering workstation displaying security terminal logs and source code",
+              imageSrc: "https://img.b2bpic.net/free-photo/computer-scientist-working-high-tech-server-hub_482257-124060.jpg",
+              imageAlt: "Computer scientist working in high tech server hub",
               caption: "2026 · Runtime Guardrail Research",
               orientation: "portrait"
             },
             {
-              imageSrc: "photo://dark modern analytics screen showing distributed data pipeline graphs",
-              imageAlt: "Analytics monitor showing distributed cloud data pipeline graphs",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-computer-peripherals-server-room-desk_482257-118044.jpg",
+              imageAlt: "Close up of computer peripherals on server room desk",
               caption: "2020–2021 · Tredence — ML & Analytics",
               orientation: "landscape"
             },
             {
-              imageSrc: "photo://engineers reviewing cloud architecture diagrams on wide monitors in office",
-              imageAlt: "Engineers reviewing cloud architecture diagrams on dual monitors",
+              imageSrc: "https://img.b2bpic.net/free-photo/server-hub-programmer-using-ai-machine-learning-node-tree-software_482257-126014.jpg",
+              imageAlt: "Server hub programmer using AI machine learning node tree software",
               caption: "2013–2018 · DMI — Payments & Retail",
               orientation: "landscape"
             },
             {
-              imageSrc: "photo://sleek enterprise data center corridor with illuminated server cabinets",
-              imageAlt: "Enterprise data center corridor with illuminated server cabinets",
+              imageSrc: "https://img.b2bpic.net/free-photo/turnstiles-entrance-subway_1127-2212.jpg",
+              imageAlt: "Turnstiles on the entrance to the subway",
               caption: "2008–2013 · HP, TCS & Wipro",
               orientation: "portrait"
             }
@@ -238,14 +238,14 @@ export default function HomePage() {
             {
               name: "KCD Texas Speaker",
               role: "Prometheus Observability · 2024",
-              imageSrc: "photo://dark conference stage with glowing podium microphone and empty auditorium lights",
-              imageAlt: "Illuminated conference stage podium prepared for a technical keynote"
+              imageSrc: "https://img.b2bpic.net/free-photo/spotlight-black-round-stage-with-dark-room_84443-8301.jpg",
+              imageAlt: "A spotlight on a black round stage with a dark room"
             },
             {
               name: "Dallas Kubernetes Meetup",
               role: "Volunteer Technical Leader · CNCF",
-              imageSrc: "photo://minimalist glowing blue hexagonal geometric network structure representing containers",
-              imageAlt: "Geometric blue network lattice representing Kubernetes container orchestration"
+              imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-hexagonal-texture-background_23-2150796423.jpg",
+              imageAlt: "3d rendering of hexagonal texture background"
             },
             {
               name: "Google Cloud Certified",
@@ -256,8 +256,8 @@ export default function HomePage() {
             {
               name: "CNCF & HashiCorp",
               role: "CKAD · Prometheus · Terraform",
-              imageSrc: "photo://clean modern minimalist desk with laptop showing terminal infrastructure code",
-              imageAlt: "Minimalist workstation displaying infrastructure as code on a laptop screen"
+              imageSrc: "https://img.b2bpic.net/free-photo/governmental-hackers-team-securing-computer-systems-from-cyber-threats_482257-94364.jpg",
+              imageAlt: "Governmental hackers team securing computer systems from cyber threats"
             },
             {
               name: "Multi-Cloud & Data",
@@ -283,8 +283,8 @@ export default function HomePage() {
               readTime: "4 min read",
               title: "Why Tool Metadata Belongs in Your Threat Model",
               summary: "How registration-time descriptions and schemas widen the prompt-injection surface when autonomous agents call external tools.",
-              imageSrc: "photo://abstract dark cybersecurity shield made of geometric glass planes and light",
-              imageAlt: "Abstract dark geometric glass shield representing AI runtime security",
+              imageSrc: "https://img.b2bpic.net/free-vector/3d-explosion-with-light-background_23-2148218766.jpg",
+              imageAlt: "3d explosion with light background",
               href: "https://www.linkedin.com/in/rajeshsampathrajan"
             },
             {
@@ -293,8 +293,8 @@ export default function HomePage() {
               readTime: "5 min read",
               title: "Separating Security and Runtime Projects on GCP",
               summary: "Practical patterns for isolating KMS keys, CI/CD identities, and audit logs from fast-moving application workloads.",
-              imageSrc: "photo://minimalist dark server rack hardware with blue status lights close up",
-              imageAlt: "Close-up of dark server rack hardware with subtle blue status indicators",
+              imageSrc: "https://img.b2bpic.net/free-photo/blue-neon-lines-darkness-neon-background_169016-71451.jpg",
+              imageAlt: "Blue neon lines in darkness neon background",
               href: "https://www.linkedin.com/in/rajeshsampathrajan"
             },
             {
@@ -303,8 +303,8 @@ export default function HomePage() {
               readTime: "4 min read",
               title: "Throughput Lessons from Petabyte Cloud Moves",
               summary: "Real bottlenecks rarely appear in synthetic tests—why concurrency tuning, checksums, and staged cutovers protect zero-loss migrations.",
-              imageSrc: "photo://abstract dark flowing light trails representing high speed data streams",
-              imageAlt: "Abstract flowing light trails representing high-throughput data streams",
+              imageSrc: "https://img.b2bpic.net/free-photo/3d-futuristic-background-with-flowing-cyber-particles_1048-11885.jpg",
+              imageAlt: "3D futuristic background with flowing cyber particles",
               href: "https://www.linkedin.com/in/rajeshsampathrajan"
             }
           ]}
