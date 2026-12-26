@@ -46,14 +46,6 @@ export default function Layout() {
           }}
           contact={[
             {
-              label: "rajk.samp@gmail.com",
-              href: "mailto:rajk.samp@gmail.com"
-            },
-            {
-              label: "+1 9252002042",
-              href: "tel:+19252002042"
-            },
-            {
               label: "LinkedIn Profile",
               href: "https://www.linkedin.com/in/rajeshsampathrajan"
             },

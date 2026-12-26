@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+import InteractiveDotsBackground from "@/components/library/osmo/hover/InteractiveDotsBackground";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -35,6 +37,10 @@ const DEFAULT_ITEMS: NavItem[] = [
   { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
 ];
+
+const DOT_GRID = Array.from({ length: 9 }, (_, i) => i);
+
+const isExternalHref = (href: string) => /^https?:\/\//i.test(href);
 
 const lightness = (color: string) => {
   const n = color.match(/-?[\d.]+/g)?.map(Number) ?? [];
@@ -142,28 +148,42 @@ const NavbarMonogramSilver = ({
           aria-label={open ? closeText : menuText}
           onClick={() => setOpen((value) => !value)}
           className={cn(
-            "relative flex size-[3rem] items-center justify-center rounded-[var(--radius-button)] border backdrop-blur-[6px] transition-colors duration-500",
+            "group relative flex size-[3rem] items-center justify-center rounded-[var(--radius-button)] border backdrop-blur-[6px] transition-colors duration-500",
             open
-              ? "border-deep-foreground/40 bg-transparent text-deep-foreground hover:border-deep-foreground"
+              ? "border-deep-foreground/35 bg-deep/40 text-deep-foreground hover:border-accent"
               : light.menu
-                ? "border-secondary-foreground/40 bg-secondary/20 text-secondary-foreground hover:border-secondary-foreground"
-                : "border-foreground/40 bg-background/20 text-foreground hover:border-foreground",
+                ? "border-secondary-foreground/35 bg-secondary/20 text-secondary-foreground hover:border-secondary-foreground"
+                : "border-foreground/35 bg-background/25 text-foreground hover:border-accent/80",
           )}
         >
-          <div
+          <span
             aria-hidden="true"
             className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 rotate-45" : "w-[1.4rem] -translate-y-[0.2rem] rotate-0",
+              "grid size-[1.15rem] grid-cols-3 place-items-center gap-[0.18rem] transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none",
+              open ? "scale-50 opacity-0" : "scale-100 opacity-100",
             )}
-          />
-          <div
+          >
+            {DOT_GRID.map((dot) => (
+              <span
+                key={`dot-${dot}`}
+                className={cn(
+                  "size-[3.5px] rounded-full bg-current transition-transform duration-300",
+                  dot === 4 && "bg-accent",
+                  "group-hover:scale-125",
+                )}
+              />
+            ))}
+          </span>
+          <span
             aria-hidden="true"
             className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 -rotate-45" : "w-[0.85rem] translate-y-[0.2rem] rotate-0",
+              "pointer-events-none absolute inset-0 flex items-center justify-center transition-[opacity,rotate,scale] duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none",
+              open ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-45 opacity-0",
             )}
-          />
+          >
+            <span className="absolute h-px w-[1.15rem] rotate-45 bg-current" />
+            <span className="absolute h-px w-[1.15rem] -rotate-45 bg-current" />
+          </span>
         </button>
       </nav>
 
@@ -178,65 +198,139 @@ const NavbarMonogramSilver = ({
             initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: reduce ? 0.2 : 0.55, ease: EXPO_IN_OUT }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[6rem] text-deep-foreground lg:pt-[7rem]"
+            transition={{ duration: reduce ? 0.2 : 0.5, ease: EXPO_IN_OUT }}
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-deep/95 px-[var(--gutter)] pb-[clamp(1.25rem,3vw,2rem)] pt-[5.75rem] text-deep-foreground backdrop-blur-xl lg:pt-[6.5rem]"
           >
-            <div className="mx-auto flex w-[var(--container)] flex-1 flex-col gap-[3rem] lg:flex-row lg:items-end lg:justify-between">
-              <ul className="flex flex-col">
-                {navItems.map((item, i) => (
-                  <li key={`${i}-${item.href}`}>
-                    <a href={item.href} onClick={close} className="group flex items-baseline gap-[0.75rem] py-[0.15rem] lg:gap-[1.25rem]">
-                      <p aria-hidden="true" className="w-[1.75rem] shrink-0 font-serif text-[length:var(--text-body)] italic leading-none text-deep-foreground/45 lg:w-[2.5rem]">
-                        {String(i + 1).padStart(2, "0")}
-                      </p>
-                      <div className="-mb-[0.12em] -ml-[0.12em] w-fit max-w-full pl-[0.12em] text-[length:clamp(2.75rem,9vw,6.5rem)]">
-                        <div className="relative -ml-[0.12em] overflow-hidden pb-[0.16em] pl-[0.12em] [overflow-wrap:anywhere]">
-                          <p
-                            className={cn(
-                              "text-[length:clamp(2.75rem,9vw,6.5rem)] uppercase leading-[0.92] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] group-hover:-translate-y-full group-hover:opacity-0 group-focus-visible:-translate-y-full group-focus-visible:opacity-0",
-                              i % 2 ? "font-serif font-normal opacity-80" : "font-sans font-[800] [font-stretch:78%]",
-                            )}
-                          >
-                            {item.name}
-                          </p>
-                          <p
+            {/* Interactive particle grid backdrop */}
+            <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+              <InteractiveDotsBackground
+                gap="1.85rem"
+                dotSize="0.175rem"
+                colorInactive="color-mix(in srgb, var(--foreground) 18%, transparent)"
+                colorActive="var(--accent)"
+                dotMaxScale={2.6}
+                pressScale={1.6}
+                hoverRadius={7}
+                easeDuration={0.35}
+                ambientWave
+                connectLines
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_75%_65%_at_50%_45%,transparent_0%,color-mix(in_srgb,var(--deep)_58%,transparent)_65%,color-mix(in_srgb,var(--deep)_88%,transparent)_100%)]"
+            />
+
+            <div className="relative z-10 mx-auto flex w-[var(--container)] flex-1 flex-col justify-between gap-[2rem]">
+              <div className="my-auto flex flex-col gap-[clamp(1.25rem,2.8vw,2rem)]">
+                <div className="flex items-center gap-3">
+                  <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.18em] text-deep-foreground/55">
+                    Navigation
+                  </p>
+                  <span className="h-px flex-1 bg-deep-foreground/10" aria-hidden="true" />
+                </div>
+
+                <ul className="grid grid-cols-1 gap-[clamp(0.65rem,1.2vw,0.9rem)] sm:grid-cols-2 lg:grid-cols-4">
+                  {navItems.map((item, i) => (
+                    <motion.li
+                      key={`${item.href}-${item.name}`}
+                      initial={reduce ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.1 + i * 0.04 }}
+                      className="min-w-0"
+                    >
+                      <a
+                        href={item.href}
+                        onClick={close}
+                        className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-deep-foreground/12 bg-deep/60 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-card/80 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_35%,transparent)] focus-visible:border-accent focus-visible:outline-none"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent/80 via-foreground/60 to-transparent transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100"
+                        />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-serif text-[length:var(--text-small)] italic leading-none text-accent/80">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <ArrowUpRight
                             aria-hidden="true"
-                            className={cn(
-                              "absolute inset-x-0 top-0 translate-y-[125%] pl-[0.12em] text-[length:clamp(2.75rem,9vw,6.5rem)] uppercase leading-[0.92] text-accent transition-[translate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0",
-                              i % 2 ? "font-sans font-[800] [font-stretch:78%]" : "font-serif font-normal",
-                            )}
-                          >
-                            {item.name}
-                          </p>
+                            className="size-4 text-deep-foreground/40 transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                          />
                         </div>
-                      </div>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                        <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-deep-foreground transition-colors duration-300 group-hover:text-foreground">
+                          {item.name}
+                        </span>
+                      </a>
+                    </motion.li>
+                  ))}
+
+                  {primaryButton && (
+                    <motion.li
+                      initial={reduce ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.1 + navItems.length * 0.04 }}
+                      className="min-w-0"
+                    >
+                      <a
+                        href={primaryButton.href}
+                        onClick={close}
+                        className="group relative flex h-full min-h-[clamp(4.75rem,9vw,6.25rem)] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border border-accent/45 bg-accent/15 p-[clamp(1rem,1.8vw,1.35rem)] backdrop-blur-md transition-[border-color,background-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/25 hover:shadow-[0_12px_36px_-14px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:border-accent focus-visible:outline-none"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[0.14em] text-accent">
+                            Direct
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="size-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          />
+                        </div>
+                        <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-foreground">
+                          {primaryButton.text}
+                        </span>
+                      </a>
+                    </motion.li>
+                  )}
+                </ul>
+              </div>
 
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EXPO_OUT, delay: 0.25 }}
-                className="flex flex-col items-start gap-[1.5rem] lg:items-end lg:text-right"
+                transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.22 }}
+                className="flex flex-col gap-4 border-t border-deep-foreground/12 pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between"
               >
                 {contact.length > 0 && (
-                  <div className="flex flex-col gap-[0.5rem] lg:items-end">
-                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{contactTitle}</p>
-                    {contact.map((item, i) => (
-                      <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
-                        {item.label}
-                      </a>
-                    ))}
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                    <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.16em] text-deep-foreground/50 sm:mr-1">
+                      {contactTitle}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {contact.map((item) => {
+                        const external = isExternalHref(item.href);
+                        return (
+                          <a
+                            key={`${item.href}-${item.label}`}
+                            href={item.href}
+                            onClick={close}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noopener noreferrer" : undefined}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-deep-foreground/15 bg-deep/55 px-3.5 py-1.5 text-[length:var(--text-small)] font-medium leading-none text-deep-foreground/85 backdrop-blur-sm transition-colors duration-300 hover:border-accent/60 hover:bg-card/75 hover:text-accent focus-visible:border-accent focus-visible:outline-none"
+                          >
+                            <span>{item.label}</span>
+                            {external && <ArrowUpRight className="size-3 opacity-60" aria-hidden="true" />}
+                          </a>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
-                {primaryButton && <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} onClick={close} className="btn-primary min-h-[3.25rem]" />}
-              </motion.div>
-            </div>
 
-            <div className="mx-auto mt-[2.5rem] flex w-[var(--container)] border-t border-deep-foreground/15 pt-[1rem]">
-              <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{brand}</p>
+                <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/45 lg:shrink-0">
+                  {brand}
+                </p>
+              </motion.div>
             </div>
           </motion.div>
         )}
