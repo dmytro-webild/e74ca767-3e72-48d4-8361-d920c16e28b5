@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { canUseWebGL } from "@/components/kit/webgl";
 import { AUTHOR_AVATAR_SRC, CINEMATIC_PROJECTS, type CinematicProject } from "./projectsData";
 import { mountArchitectureTunnelScene, type ArchitectureTunnelController } from "./racingTunnelScene";
@@ -323,15 +323,25 @@ export default function ProjectsCinematicTunnel() {
                 Projects
               </h2>
             </div>
-            <div className="flex items-center gap-3 rounded-full border border-sky-400/25 bg-white/5 py-1.5 pl-1.5 pr-4">
-              <img
-                src={AUTHOR_AVATAR_SRC}
-                alt="Rajeshkumar Sampathrajan"
-                className="size-8 rounded-full object-cover object-top"
-              />
-              <div className="text-xs leading-tight">
-                <p className="font-semibold text-white">Rajeshkumar Sampathrajan</p>
-                <p className="text-slate-300">GitHub · rajesamp</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#github-projects"
+                aria-label="Jump to GitHub projects at a glance index"
+                className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-sky-400/10 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-100 transition-colors hover:border-sky-300/80 hover:bg-sky-400/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              >
+                <span>At a glance</span>
+                <ArrowDown className="size-3.5 text-sky-300" aria-hidden="true" />
+              </a>
+              <div className="flex items-center gap-3 rounded-full border border-sky-400/25 bg-white/5 py-1.5 pl-1.5 pr-4">
+                <img
+                  src={AUTHOR_AVATAR_SRC}
+                  alt="Rajeshkumar Sampathrajan"
+                  className="size-8 rounded-full object-cover object-top"
+                />
+                <div className="text-xs leading-tight">
+                  <p className="font-semibold text-white">Rajeshkumar Sampathrajan</p>
+                  <p className="text-slate-300">GitHub · rajesamp</p>
+                </div>
               </div>
             </div>
           </div>
@@ -542,15 +552,25 @@ export default function ProjectsCinematicTunnel() {
             })}
           </nav>
 
-          <a
-            href="https://github.com/rajesamp"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#040a16]/75 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-200 backdrop-blur-md transition-colors hover:border-sky-300/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-          >
-            <span className="hidden sm:inline">GitHub / rajesamp</span>
-            <ArrowUpRight className="size-3.5 text-sky-300" aria-hidden="true" />
-          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href="#github-projects"
+              aria-label="Jump to GitHub projects at a glance index"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sky-300/35 bg-[#040a16]/75 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-100 backdrop-blur-md transition-colors hover:border-sky-300/75 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            >
+              <span className="hidden sm:inline">At a glance</span>
+              <ArrowDown className="size-3.5 text-sky-300" aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/rajesamp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#040a16]/75 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-200 backdrop-blur-md transition-colors hover:border-sky-300/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            >
+              <span className="hidden sm:inline">GitHub / rajesamp</span>
+              <ArrowUpRight className="size-3.5 text-sky-300" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div
