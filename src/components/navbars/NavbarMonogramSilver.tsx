@@ -30,7 +30,11 @@ type NavbarMonogramSilverProps = {
 const EXPO_IN_OUT = [0.87, 0, 0.13, 1] as const;
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const DEFAULT_MONOGRAM = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
+const DEFAULT_MONOGRAM = [
+  "M13 78 L13 22 L29 22 C37.5 22 43 27.5 43 36 C43 44.5 37.5 50 29 50 L13 50",
+  "M28 50 L43.5 78",
+  "M85 30.5 C82.5 24.8 77.8 22 71.5 22 C63.5 22 57.5 27 57.5 34.5 C57.5 43 65 46.2 72.5 49 C80 51.8 87.5 55.5 87.5 64 C87.5 72.5 81 78 72 78 C64.5 78 58.5 74.5 56 68.5",
+];
 
 const DEFAULT_ITEMS: NavItem[] = [
   { name: "About", href: "#about" },
