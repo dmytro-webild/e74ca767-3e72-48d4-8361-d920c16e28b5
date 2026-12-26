@@ -638,20 +638,20 @@ export function mountArchitectureTunnelScene(
       nodeZ = lerp(-26, 2.2, Math.pow(t, 1.28));
       phase = 2;
       flow = lerp(0.45, 1.0, t);
-    } else if (p < 0.50) {
-      const t = (p - 0.38) / 0.12;
-      nodeZ = lerp(2.2, 82, smoothstep(0, 1, t));
+    } else if (p < 0.48) {
+      const t = (p - 0.38) / 0.10;
+      nodeZ = lerp(2.2, 88, smoothstep(0, 1, t));
       phase = 3;
       flow = 0.92;
-    } else if (p < 0.89) {
-      const t = (p - 0.50) / 0.39;
-      const wave = Math.sin(t * Math.PI * 8) * 0.011;
-      nodeZ = lerp(82, 276, clamp01(t - wave));
+    } else if (p < 0.90) {
+      const t = (p - 0.48) / 0.42;
+      const wave = Math.sin(t * Math.PI * 10) * 0.008;
+      nodeZ = lerp(88, 318, clamp01(t - wave));
       phase = 4;
-      flow = 0.68 + Math.abs(Math.cos(t * Math.PI * 8)) * 0.16;
+      flow = 0.68 + Math.abs(Math.cos(t * Math.PI * 10)) * 0.16;
     } else {
-      const t = (p - 0.89) / 0.11;
-      nodeZ = lerp(276, 368, Math.pow(t, 1.25));
+      const t = (p - 0.90) / 0.10;
+      nodeZ = lerp(318, 382, Math.pow(t, 1.25));
       phase = 5;
       flow = 0.98;
     }
@@ -686,8 +686,8 @@ export function mountArchitectureTunnelScene(
       camPos.set(Math.sin(t * Math.PI) * 0.25, lerp(1.75, 1.65, t), lerp(9.4, 6.8, t));
       lookTarget.set(0, 1.5, Math.min(nodeZ, 4.5));
       targetFov = lerp(48, 66, Math.pow(t, 1.15));
-    } else if (p < 0.50) {
-      const t = smoothstep(0, 1, (p - 0.38) / 0.12);
+    } else if (p < 0.48) {
+      const t = smoothstep(0, 1, (p - 0.38) / 0.10);
       const frontZ = nodeZ + 6.5;
       const rearZ = nodeZ - 8.8;
       const arcLift = Math.sin(t * Math.PI) * 2.8;
@@ -696,7 +696,7 @@ export function mountArchitectureTunnelScene(
       lookTarget.set(0, 1.45, lookZ);
       targetFov = lerp(66, 50, t);
       camRoll = Math.sin(t * Math.PI) * 0.05;
-    } else if (p < 0.89) {
+    } else if (p < 0.90) {
       let steerX = 0;
       let liftY = 0;
       for (const proj of CINEMATIC_PROJECTS) {
@@ -715,9 +715,9 @@ export function mountArchitectureTunnelScene(
       targetFov = 50 + clamp01(Math.abs(scrollVelocity) * 2) * 4;
       camRoll = -steerX * 0.015;
     } else {
-      const t = smoothstep(0, 1, (p - 0.89) / 0.11);
-      camPos.set(0, lerp(2.5, 3.2, t), lerp(276 - 8.8, 294, t));
-      lookTarget.set(0, lerp(1.35, 1.1, t), lerp(276 + 22, 375, t));
+      const t = smoothstep(0, 1, (p - 0.90) / 0.10);
+      camPos.set(0, lerp(2.5, 3.2, t), lerp(318 - 8.8, 336, t));
+      lookTarget.set(0, lerp(1.35, 1.1, t), lerp(318 + 22, 405, t));
       targetFov = lerp(50, 62, t);
     }
 
@@ -734,8 +734,8 @@ export function mountArchitectureTunnelScene(
     const fogObj = scene.fog as THREE.FogExp2;
     fogObj.density = lerp(0.0155, 0.0095, atriumMix);
 
-    const trailLen = phase === 5 ? lerp(18, 52, smoothstep(0.89, 1, p)) : 12 + flow * 16;
-    const trailFlare = phase === 5 ? smoothstep(0.89, 1, p) : 0;
+    const trailLen = phase === 5 ? lerp(18, 52, smoothstep(0.90, 1, p)) : 12 + flow * 16;
+    const trailFlare = phase === 5 ? smoothstep(0.90, 1, p) : 0;
     const trailWidth = phase === 5 ? 0.22 : 0.11 + flow * 0.05;
     updateTrailRibbon(trailL, -1, nodeZ, trailLen, trailWidth, elapsed, trailFlare);
     updateTrailRibbon(trailR, 1, nodeZ, trailLen, trailWidth, elapsed, trailFlare);

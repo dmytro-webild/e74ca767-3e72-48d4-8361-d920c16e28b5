@@ -36,8 +36,8 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
     description:
       "I designed a fail-closed security architecture for tool-using agents that treats prompts, retrieved context, memory, tool metadata, and tool responses as untrusted inputs. I created an M0–M4 severity model to drive deterministic clarification, containment, rejection, escalation, and audit behavior based on risk and blast radius.",
     side: "left",
-    window: [0.47, 0.525, 0.59, 0.635],
-    gateZ: -115,
+    window: [0.46, 0.495, 0.545, 0.575],
+    gateZ: -110,
     tech: ["Python", "LangGraph", "MCP", "M0–M4 Policy", "Cloud Run", "Terraform"],
     diagramSrc:
       "https://github.com/rajesamp/CRA2/raw/main/docs/shipping-agentic-ai/diagrams/02-the-agent-workflow.svg",
@@ -58,8 +58,8 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
     description:
       "I authored SENTINEL-TPD to close the client-side Model Context Protocol metadata trust gap in agent and LLM clients by classifying tool registration metadata as untrusted Layer-4 input. I implemented a TOOL_REGISTERED interception point and call-time decision-path verification to detect and block tool poisoning, tool shadowing, and metadata manipulation.",
     side: "right",
-    window: [0.595, 0.64, 0.70, 0.745],
-    gateZ: -165,
+    window: [0.555, 0.585, 0.635, 0.665],
+    gateZ: -160,
     tech: ["SENTINEL-TPD", "MCP Security", "Layer-4 Input", "TOOL_REGISTERED", "Zero Trust"],
     diagramSrc:
       "https://github.com/rajesamp/CRA2/raw/main/docs/shipping-agentic-ai/diagrams/04-single-action-compaction.svg",
@@ -80,8 +80,8 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
     description:
       "I architected a baseline-secure Google ADK agent platform on Cloud Run using Terraform and GitHub Actions with a separated long-lived security project and runtime project. I designed Phase -1 King Defense with six pre-provisioning gates, OPA policy tests, memory-write sanitization, and FMEA-driven verification covering 41 failure scenarios.",
     side: "left",
-    window: [0.705, 0.745, 0.80, 0.84],
-    gateZ: -215,
+    window: [0.645, 0.675, 0.725, 0.755],
+    gateZ: -210,
     tech: ["Google ADK", "Cloud Run", "Terraform", "GitHub Actions", "OPA", "Binary Authorization"],
     diagramSrc:
       "https://github.com/rajesamp/CRA2/raw/main/docs/shipping-agentic-ai/diagrams/07-adk-sentinel-and-egress.svg",
@@ -102,8 +102,8 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
     description:
       "I led a multi-tenant GCP transformation program spanning 11 tenant teams and 10K+ datasets, migrating petabyte-scale data from on-premise Teradata/Hadoop to BigQuery with zero data loss. I architected the Central Landing Zone with IAM policies, VPC configurations, encryption strategy, and Partner Interconnect hybrid connectivity.",
     side: "right",
-    window: [0.805, 0.84, 0.89, 0.93],
-    gateZ: -265,
+    window: [0.735, 0.765, 0.815, 0.845],
+    gateZ: -260,
     tech: ["GCP", "BigQuery", "Cloud Composer", "Terraform", "Partner Interconnect", "Vertex AI"],
     diagramSrc:
       "https://github.com/rajesamp/CRA2/raw/main/docs/shipping-agentic-ai/diagrams/06-cloud-run-custom-url.svg",
@@ -112,6 +112,28 @@ export const CINEMATIC_PROJECTS: CinematicProject[] = [
     signals: [
       { label: "Scale", value: "11 teams · 10K+ datasets", tone: "blue" },
       { label: "Impact", value: "Zero data loss · 67% copy gain", tone: "silver" },
+    ],
+  },
+  {
+    id: "radicalgraph",
+    number: "05",
+    title: "RadicalGraph",
+    subtitle: "PAIR Loop · Hypothesis Graph Explorer",
+    description:
+      "RadicalGraph turns a prompt into an interactive graph of testable hypotheses, ranking suggestions by prompt relevance and available evidence. The results are exploratory, not calibrated forecasts.",
+    side: "left",
+    window: [0.825, 0.855, 0.895, 0.925],
+    gateZ: -305,
+    tech: ["Python", "PAIR Loop", "Hypothesis Graph", "Evidence Ranking", "Spec Kit"],
+    diagramSrc:
+      "https://github.com/rajesamp/radicalgraph/raw/main/teaser.gif",
+    diagramAlt: "RadicalGraph animated preview from Rajeshkumar Sampathrajan's GitHub repository",
+    diagramLabel: "rajesamp/radicalgraph · Hypothesis Graph",
+    repoUrl: "https://github.com/rajesamp/radicalgraph",
+    repoLabel: "View on GitHub",
+    signals: [
+      { label: "Method", value: "Prompt → Analyze → Iterate → Refine", tone: "blue" },
+      { label: "Output", value: "Exploratory ranked hypotheses", tone: "silver" },
     ],
   },
 ];

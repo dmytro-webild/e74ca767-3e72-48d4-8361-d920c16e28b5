@@ -29,15 +29,17 @@ function ProjectGlassCard({
   activeWeight,
   gateGlow,
   compact = false,
+  interactive = true,
 }: {
   project: CinematicProject;
   activeWeight: number;
   gateGlow: number;
   compact?: boolean;
+  interactive?: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
     const el = cardRef.current;
     if (!el || compact) return;
     const rect = el.getBoundingClientRect();
@@ -59,8 +61,10 @@ function ProjectGlassCard({
   const energy = Math.max(activeWeight, gateGlow);
 
   return (
-    <div
+    <article
       ref={cardRef}
+      data-project-id={project.id}
+      aria-label={`${project.number} ${project.title}`}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       style={{
@@ -178,6 +182,8 @@ function ProjectGlassCard({
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={interactive ? undefined : -1}
+              aria-label={`${project.repoLabel}: ${project.title} (opens in a new tab)`}
               className="inline-flex items-center gap-2 rounded-full border border-sky-300/60 bg-sky-400/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:bg-sky-400 hover:text-[#040914] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
             >
               {project.repoLabel}
@@ -189,7 +195,7 @@ function ProjectGlassCard({
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -233,7 +239,7 @@ export default function ProjectsCinematicTunnel() {
       scrollTriggerRef.current = ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: "+=560%",
+        end: "+=640%",
         pin: pin,
         scrub: 0.55,
         anticipatePin: 1,
@@ -347,10 +353,10 @@ export default function ProjectsCinematicTunnel() {
 
   const introOpacity = (1 - smoothstep(0.11, 0.22, progressUi)) * smoothstep(0.0, 0.04, progressUi + 0.04);
   const expertiseOpacity = smoothstep(0.20, 0.26, progressUi) * (1 - smoothstep(0.35, 0.42, progressUi));
-  const finishOpacity = smoothstep(0.90, 0.96, progressUi);
+  const finishOpacity = smoothstep(0.92, 0.97, progressUi);
   const vignetteStrength =
-    smoothstep(0.18, 0.36, progressUi) * (1 - smoothstep(0.42, 0.50, progressUi)) * 0.65 +
-    smoothstep(0.89, 0.99, progressUi) * 0.5;
+    smoothstep(0.18, 0.36, progressUi) * (1 - smoothstep(0.42, 0.48, progressUi)) * 0.65 +
+    smoothstep(0.91, 0.99, progressUi) * 0.5;
   const phaseMeta = PHASE_LABELS[phaseUi];
 
   return (
@@ -440,7 +446,6 @@ export default function ProjectsCinematicTunnel() {
             const enterT = smoothstep(enter, focusStart, progressUi);
             const exitT = smoothstep(focusEnd, exit, progressUi);
             const weight = clamp01(enterT * (1 - exitT));
-            const visible = weight > 0.02;
             const isInteractive = weight > 0.35;
 
             const sideSign = project.side === "left" ? -1 : 1;
@@ -451,13 +456,13 @@ export default function ProjectsCinematicTunnel() {
             return (
               <div
                 key={project.id}
-                aria-hidden={!visible}
+                aria-hidden={!isInteractive}
                 style={{
                   opacity: weight,
                   transform: `perspective(1400px) translate3d(${slideX.toFixed(2)}%, ${((1 - weight) * 18).toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`,
                   pointerEvents: isInteractive ? "auto" : "none",
                 }}
-                className={`absolute top-1/2 w-[min(92vw,32rem)] -translate-y-1/2 px-3 sm:px-0 ${
+                className={`absolute top-1/2 max-h-[calc(100svh-8.5rem)] w-[min(92vw,32rem)] -translate-y-1/2 overflow-y-auto px-3 sm:px-0 ${
                   project.side === "left"
                     ? "left-1/2 -translate-x-1/2 lg:left-[5vw] lg:translate-x-0"
                     : "left-1/2 -translate-x-1/2 lg:left-auto lg:right-[5vw] lg:translate-x-0"
@@ -467,6 +472,7 @@ export default function ProjectsCinematicTunnel() {
                   project={project}
                   activeWeight={weight}
                   gateGlow={gateGlows[idx] ?? 0}
+                  interactive={isInteractive}
                 />
               </div>
             );
@@ -515,8 +521,9 @@ export default function ProjectsCinematicTunnel() {
                   key={project.id}
                   type="button"
                   onClick={() => jumpToProgress(target)}
+                  aria-current={isActive ? "step" : undefined}
                   aria-label={`Jump to project ${project.number} ${project.title}`}
-                  className={`group flex items-center gap-2 rounded-full border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-md transition-all duration-200 ${
+                  className={`group flex items-center gap-2 rounded-full border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-md transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${
                     isActive
                       ? "border-sky-300/80 bg-sky-400/20 text-white"
                       : "border-white/15 bg-[#040a16]/65 text-slate-300 hover:border-sky-300/50 hover:text-white"
