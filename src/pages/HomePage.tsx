@@ -1,4 +1,4 @@
-import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
+import ScreenWellHero from "@/components/sections/hero/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
@@ -7,6 +7,8 @@ import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoice
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
+
+const PROFILE_IMAGE_SRC = "https://storage.googleapis.com/webild/users/user_3Nu6Gg4Q5yRJJTzTx4Yhe6SJ20v/uploaded-1798263423677-z77puvbq.jpg";
 
 export default function HomePage() {
   return (
@@ -20,12 +22,14 @@ export default function HomePage() {
         onComplete={() => {}}
       />
 
-      <div id="hero" data-webild-section="HeroShrinkSignedCard" data-webild-section-id="HeroShrinkSignedCard-1" data-section="hero" data-scene>
-        <HeroShrinkSignedCard
-          introDelay={2.6}
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
+        <ScreenWellHero
+          introDelay={2.1}
           eyebrow="Dallas-Fort Worth Metroplex"
           title="Rajeshkumar Sampathrajan"
           serifTitle="Racing Driver & AI Architect"
+          profileImageSrc={PROFILE_IMAGE_SRC}
+          profileImageAlt="Rajeshkumar Sampathrajan"
           primaryButton={{
             text: "Technical Skills",
             href: "#services"
@@ -34,8 +38,18 @@ export default function HomePage() {
             text: "GitHub Portfolio",
             href: "https://github.com/rajesamp"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg?_wi=1"
-          imageAlt="man in racing car cockpit"
+          screens={[
+            "https://img.b2bpic.net/free-photo/man-karting-circuit-with-car_1157-25060.jpg",
+            "https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg?_wi=1",
+            "https://img.b2bpic.net/free-photo/car-racing-video-game-arcade_53876-98103.jpg",
+            "https://img.b2bpic.net/free-photo/abstract-science-fiction-futuristic-space-with-blue-neon-lights_181624-24952.jpg",
+            "https://img.b2bpic.net/free-photo/high-tech-governmental-cyber-security-room-without-staff-work_482257-121538.jpg",
+            "https://img.b2bpic.net/free-photo/glowing-blue-office-desk-with-modern-technology-generated-by-ai_188544-25964.jpg",
+            "https://img.b2bpic.net/free-photo/software-developer-data-center-using-artificial-intelligence_482257-106967.jpg",
+            "https://img.b2bpic.net/free-photo/male-expert-uses-tablet-with-chroma-key-display-leveraging-dashboards_482257-126212.jpg",
+            "https://img.b2bpic.net/free-photo/cybersecurity-data-protection-concept_23-2151998493.jpg",
+            "https://img.b2bpic.net/free-photo/clouds-connect-technology-men-download-nature-ideas-generated-by-ai_188544-26087.jpg"
+          ]}
           marquee={[
             "For others speed is just motion",
             "For us precision defines performance"
@@ -309,6 +323,10 @@ export default function HomePage() {
           successText="Thank you. Your message has been sent."
           sendingText="Sending message..."
           errorText="Not sent, please try again"
+          imageSrc={PROFILE_IMAGE_SRC}
+          imageAlt="Rajeshkumar Sampathrajan"
+          name="Rajeshkumar Sampathrajan"
+          role="Racing Driver & AI Architect"
         />
       </div>
     </>
