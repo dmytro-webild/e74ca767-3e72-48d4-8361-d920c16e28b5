@@ -41,16 +41,16 @@ export default function HomePage() {
             href: "https://github.com/rajesamp"
           }}
           screens={[
-            "photo://modern cloud data center server racks blue glowing lights",
-            "photo://cloud computing network infrastructure glowing nodes dark background",
-            "photo://kubernetes container cluster orchestration digital screen dark",
-            "photo://agentic artificial intelligence neural network glowing abstract dark",
-            "photo://software engineer building autonomous ai agents futuristic dark desk",
-            "photo://cybersecurity digital shield cloud security lock glowing blue dark",
-            "photo://security operations center zero trust network monitoring screens dark",
-            "photo://openai style glowing white neural brain abstract ai dark",
-            "photo://large language model glowing futuristic code matrix dark monitor",
-            "photo://futuristic glowing blue cloud storage sky night ethereal"
+            "https://img.b2bpic.net/free-photo/advanced-server-hub-managing-large-datasets-artificial-intelligence-training_482257-124451.jpg",
+            "https://img.b2bpic.net/free-photo/optical-fibers-lights-purple_23-2148241283.jpg",
+            "https://img.b2bpic.net/free-photo/black-white-portrait-digital-nomads_23-2151254033.jpg",
+            "https://img.b2bpic.net/free-photo/data-network-abstract-concept_23-2152004105.jpg",
+            "https://img.b2bpic.net/free-photo/pensive-cybercriminal-coding-pc-brainstorming-ways-evade-security-with-stealth-malware-evil_482257-135597.jpg",
+            "https://img.b2bpic.net/free-vector/geometric-background-with-security-locks_23-2147632123.jpg",
+            "https://img.b2bpic.net/free-photo/investors-reading-factory-paperwork-laptop-reviewing-financial-statements_482257-123452.jpg",
+            "https://img.b2bpic.net/free-photo/pink-nerve-network-banner-digital-healthcare_53876-104939.jpg",
+            "https://img.b2bpic.net/free-vector/big-data-concept-vector-illustration_1182-2451.jpg",
+            "https://img.b2bpic.net/free-photo/aesthetic-cloud-wallpaper_23-2151901829.jpg"
           ]}
           marquee={[
             "Cloud Security Engineering · Dallas-Fort Worth",
