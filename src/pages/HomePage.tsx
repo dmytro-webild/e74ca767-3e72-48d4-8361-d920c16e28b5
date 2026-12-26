@@ -1,7 +1,6 @@
 import ScreenWellHero from "@/components/sections/hero/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import ProjectsCinematicTunnel from "@/components/sections/projects/ProjectsCinematicTunnel";
-import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import TeamChamferTiles from "@/components/sections/team/TeamChamferTiles";
 import PostsEditorialGrid from "@/components/sections/posts/PostsEditorialGrid";
@@ -95,61 +94,6 @@ export default function HomePage() {
 
       <div id="projects" data-webild-section="ProjectsCinematicTunnel" data-webild-section-id="ProjectsCinematicTunnel-1" data-section="projects" data-scene className="relative z-20">
         <ProjectsCinematicTunnel />
-      </div>
-
-      <div id="gallery" data-webild-section="GallerySidewaysColourRun" data-webild-section-id="GallerySidewaysColourRun-1" data-section="gallery" data-scene data-gallery>
-        <GallerySidewaysColourRun
-          statement="From early enterprise ETL systems to multi-tenant landing zones and fail-closed agent guardrails, each chapter focused on reliability under scale."
-          statementEmphasis={[
-            "multi-tenant",
-            "fail-closed",
-            "scale"
-          ]}
-          items={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/building_1127-3355.jpg",
-              imageAlt: "Building",
-              caption: "2023–Present · Charles Schwab",
-              orientation: "landscape"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/mockup-pcs-data-center-control-hardware-energy-usage-using-node-tree-tech_482257-126735.jpg",
-              imageAlt: "Mockup PCs in data center control hardware energy usage using node tree tech",
-              caption: "2021–2022 · Mphasis — SIEM Delivery",
-              orientation: "portrait"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/row-empty-chairs-office_23-2147899557.jpg",
-              imageAlt: "Row of empty chairs in office",
-              caption: "2022–2023 · McKinsey & Company",
-              orientation: "landscape"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/computer-scientist-working-high-tech-server-hub_482257-124060.jpg",
-              imageAlt: "Computer scientist working in high tech server hub",
-              caption: "2026 · Runtime Guardrail Research",
-              orientation: "portrait"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-computer-peripherals-server-room-desk_482257-118044.jpg",
-              imageAlt: "Close up of computer peripherals on server room desk",
-              caption: "2020–2021 · Tredence — ML & Analytics",
-              orientation: "landscape"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/server-hub-programmer-using-ai-machine-learning-node-tree-software_482257-126014.jpg",
-              imageAlt: "Server hub programmer using AI machine learning node tree software",
-              caption: "2013–2018 · DMI — Payments & Retail",
-              orientation: "landscape"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/turnstiles-entrance-subway_1127-2212.jpg",
-              imageAlt: "Turnstiles on the entrance to the subway",
-              caption: "2008–2013 · HP, TCS & Wipro",
-              orientation: "portrait"
-            }
-          ]}
-        />
       </div>
 
       <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">
