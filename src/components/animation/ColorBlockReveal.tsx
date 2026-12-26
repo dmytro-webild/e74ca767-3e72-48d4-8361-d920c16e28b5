@@ -76,7 +76,7 @@ const ColorBlockReveal = ({
             : { hidden: { clipPath: hidden }, shown: { clipPath: shownClip, transition: { duration: 0.7, ease: expoOut, delay } } }
         }
         onAnimationComplete={(def) => flow && !src && def === "shown" && setDone(true)}
-        className={cn("absolute inset-0 z-[1]", colorClassName, (done || (flow && reduce)) && "hidden", !(flow && !src) && "z-auto")}
+        className={cn("pointer-events-none absolute inset-0 z-[1]", colorClassName, (done || (flow && reduce)) && "hidden", !(flow && !src) && "z-auto")}
       />
       {src ? (
         <MotionMedia

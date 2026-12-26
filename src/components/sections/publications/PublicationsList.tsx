@@ -56,6 +56,10 @@ const PublicationsList = ({
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
   const [selectedYear, setSelectedYear] = useState<string>("All");
   const [activePaper, setActivePaper] = useState<StandalonePaper | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -78,7 +82,8 @@ const PublicationsList = ({
     const root = document.documentElement;
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
-    lenis?.stop();
+    const activeLenis = lenisRef.current;
+    activeLenis?.stop();
 
     const triggerEl = triggerRef.current;
     const frame = requestAnimationFrame(() => {
@@ -121,13 +126,13 @@ const PublicationsList = ({
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
       root.style.overflow = prevOverflow;
-      lenis?.start();
+      activeLenis?.start();
       if (triggerEl?.isConnected) {
         triggerEl.focus({ preventScroll: true });
       }
       triggerRef.current = null;
     };
-  }, [activePaper, closePanel, lenis]);
+  }, [activePaper, closePanel]);
 
   const yearOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -194,25 +199,20 @@ const PublicationsList = ({
                 direction="right"
                 colorClassName="bg-current"
                 delay={idx * 0.06}
+                inViewMargin="0px"
                 className="rounded-[var(--radius-card)]"
-                contentClassName={
-                  paper.summary
-                    ? "rounded-[var(--radius-card)]"
-                    : "kit-card relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)]"
-                }
+                contentClassName="rounded-[var(--radius-card)]"
               >
                 {paper.summary ? (
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={(e) => openPanel(paper, e.currentTarget)}
-                    className="kit-card group relative flex w-full cursor-pointer flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)] text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-accent/70 hover:bg-card/90 hover:shadow-[0_12px_36px_-10px_color-mix(in_srgb,var(--deep)_85%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-                  >
+                  <article className="kit-card group relative flex w-full flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)] text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-accent/70 hover:bg-card/90 hover:shadow-[0_12px_36px_-10px_color-mix(in_srgb,var(--deep)_85%,transparent)] focus-within:border-accent/70 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-accent">
                     <div className="flex w-full flex-wrap items-center justify-between gap-2">
                       <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
                         {paper.label}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-foreground/70 transition-colors duration-200 group-hover:text-accent">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1.5 font-mono text-[length:var(--text-label)] uppercase tracking-[0.14em] text-foreground/70 transition-colors duration-200 group-hover:text-accent"
+                      >
                         <FileText className="size-3.5" aria-hidden="true" />
                         <span>Read summary</span>
                         <ArrowUpRight
@@ -222,16 +222,25 @@ const PublicationsList = ({
                       </span>
                     </div>
                     <h3 className="text-balance font-sans text-[clamp(1.15rem,1.55vw,1.4rem)] font-semibold normal-case leading-[1.3] tracking-[-0.015em] text-foreground transition-colors duration-200 [font-stretch:normal] group-hover:text-accent">
-                      {paper.title}
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-expanded={activePaper?.id === paper.id}
+                        onClick={(e) => openPanel(paper, e.currentTarget)}
+                        className="cursor-pointer touch-manipulation text-left before:absolute before:inset-0 before:z-10 before:content-[''] focus-visible:outline-none"
+                      >
+                        {paper.title}
+                        <span className="sr-only"> — read summary</span>
+                      </button>
                     </h3>
                     {paper.authors && (
                       <p className="text-[length:var(--text-small)] leading-[1.45] text-foreground/75 [overflow-wrap:anywhere]">
                         {paper.authors}
                       </p>
                     )}
-                  </button>
+                  </article>
                 ) : (
-                  <article className="flex flex-col items-start gap-3">
+                  <article className="kit-card relative flex flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-card)] border border-accent/35 p-[clamp(1.25rem,2.6vw,2rem)]">
                     <span className="rounded-full border border-accent/40 bg-accent/12 px-2.5 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.12em] text-accent">
                       {paper.label}
                     </span>
@@ -379,12 +388,14 @@ const PublicationsList = ({
           <AnimatePresence>
             {activePaper && (
               <motion.div
+                key={activePaper.id}
+                role="presentation"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduce ? 0.12 : 0.25 }}
                 onClick={closePanel}
-                className="fixed inset-0 z-[110] flex items-center justify-center bg-deep/80 p-4 backdrop-blur-md sm:p-6"
+                className="fixed inset-0 z-[130] flex items-center justify-center bg-deep/80 p-4 backdrop-blur-md sm:p-6"
               >
                 <motion.div
                   ref={panelRef}
