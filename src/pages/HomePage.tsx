@@ -276,7 +276,7 @@ export default function HomePage() {
         <PublicationsList
           heavyTitle="Research"
           serifTitle="Publications"
-          description="Peer-reviewed conference papers and journal articles across IoT systems, cloud computing, machine learning, and healthcare analytics."
+          description="Conference papers and journal articles across IoT systems, cloud computing, machine learning, and healthcare analytics."
           scholarLabel="View Google Scholar Profile"
           scholarHref="https://scholar.google.com/citations?user=79z3TRAAAAAJ&hl=en"
           items={[
