@@ -34,7 +34,7 @@ export default function HomePage() {
             text: "GitHub Portfolio",
             href: "https://github.com/rajesamp"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-motorcycle-helmet_23-2151574321.jpg?_wi=1"
           imageAlt="man in racing car cockpit"
           marquee={[
             "For others speed is just motion",
