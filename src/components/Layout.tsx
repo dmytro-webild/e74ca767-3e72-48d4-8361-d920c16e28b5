@@ -115,10 +115,6 @@ export default function Layout() {
             {
               label: "X / @rajksam",
               href: "https://x.com/rajksam"
-            },
-            {
-              label: "Email",
-              href: "mailto:rajk.samp@gmail.com"
             }
           ]}
           buttonText="Get in touch"
