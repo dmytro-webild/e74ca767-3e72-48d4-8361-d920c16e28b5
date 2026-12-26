@@ -8,7 +8,7 @@ import { twMerge } from "tailwind-merge";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
-import JetexTitle from "@/components/kit/JetexTitle";
+import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 import Media from "@/components/kit/Media";
@@ -839,17 +839,28 @@ ${waveGlsl}`)
             )}
 
             {title && (
-              <JetexTitle
-                as="h1"
-                heavy={title}
-                align="center"
+              <ColorBlockReveal
+                flow
+                direction="right"
+                colorClassName="bg-current"
                 delay={introDelay + 0.24}
                 inViewMargin="0px"
-                className={cn(
-                  "max-w-[14ch] text-balance text-[length:clamp(2.2rem,1.1rem+4.8vw,5.6rem)] leading-[0.88] text-foreground [filter:drop-shadow(0_14px_42px_color-mix(in_srgb,var(--background)_88%,transparent))]",
-                  titleClassName,
-                )}
-              />
+                className="-my-[0.08em] w-fit max-w-full"
+                contentClassName="block px-[0.12em] py-[0.08em]"
+              >
+                <WeightShiftHeading
+                  as="h1"
+                  lines={[title]}
+                  min={220}
+                  max={900}
+                  reach={2.6}
+                  speed={1.05}
+                  className={cn(
+                    "whitespace-normal text-center text-[length:min(clamp(2.2rem,1.1rem+4.8vw,5.6rem),7.4vw)] leading-[0.88] tracking-[var(--heading-tracking)] text-foreground [filter:drop-shadow(0_14px_42px_color-mix(in_srgb,var(--background)_88%,transparent))]",
+                    titleClassName,
+                  )}
+                />
+              </ColorBlockReveal>
             )}
 
             {serifTitle && (
