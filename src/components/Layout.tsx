@@ -18,8 +18,8 @@ export default function Layout() {
               href: "#services"
             },
             {
-              name: "Projects & Metrics",
-              href: "#gallery"
+              name: "Projects",
+              href: "#projects"
             },
             {
               name: "Honors",
@@ -71,7 +71,7 @@ export default function Layout() {
             },
             {
               label: "Project Highlights",
-              href: "#gallery"
+              href: "#projects"
             },
             {
               label: "Honors & Awards",
