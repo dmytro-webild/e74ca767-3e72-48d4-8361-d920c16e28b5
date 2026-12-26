@@ -1,7 +1,8 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Cloud } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import { triggerSkyDriveEasterEgg } from "@/components/easter-eggs/skyDriveEvent";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -142,6 +143,15 @@ const FooterTabPanel = ({
               {legal.map((link) => (
                 <span key={`${link.label}-${link.href ?? ""}`}>{link.label}</span>
               ))}
+              <button
+                type="button"
+                onClick={triggerSkyDriveEasterEgg}
+                aria-label="Open SkyDrive easter egg"
+                title="SkyDrive"
+                className="inline-flex items-center text-deep-foreground/35 transition-colors duration-[var(--dur-fast)] hover:text-sky-300 focus-visible:text-sky-300 focus-visible:outline-none"
+              >
+                <Cloud className="size-3.5" aria-hidden="true" />
+              </button>
             </div>
             <a
               href="#hero"
